@@ -417,6 +417,7 @@ body {
   position: relative;
   width: 100%;
   z-index: 10;
+  padding-top: var(--header-h);
   padding-bottom: calc(var(--footer-h) + 8vh);
 }
 
@@ -2967,7 +2968,7 @@ ol.sources-list li:target {
     position: relative;
     top: 0;
     min-height: auto;
-    padding: calc(var(--header-h) + 16px) 16px 28px 16px;
+    padding: 20px 16px;
     max-width: 100vw;
   }
 
