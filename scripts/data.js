@@ -4,12 +4,12 @@
  */
 window.PORTFOLIO_DATA = {
   meta: {
-    title: "Ehsan Negahdar — AI Solution Designer",
-    kicker: "EHSAN NEGAHDAR // AI SOLUTION DESIGNER",
-    headlineLine1: "Business Analysis, Systems Design",
-    headlineLine2: "& Process Optimization.",
+    title: "Ehsan Negahdar — Solution Design · Consulting · Coaching",
+    kicker: "EHSAN NEGAHDAR // SOLUTION DESIGN · CONSULTING · COACHING",
+    headlineLine1: "Not every problem needs new technology.",
+    headlineLine2: "Most start with a clearer process.",
     subheadline:
-      "I turn business needs into practical systems and processes, using AI where it fits.",
+      "I work with teams to diagnose what's actually broken, coach better decision-making, and design—and implement—practical data and AI workflows only where they fit.",
     availability: "Available",
     availabilityDetail: "Muscat, Oman · Eligible for NL Orientation Year (zoekjaar)",
     directEmail: "en.mirror@gmail.com",
