@@ -265,14 +265,21 @@
             <span>·</span>
             <span>${proj.role || 'Systems & Analytics'}</span>
           </div>
-          <a
-            href="${proj.url}"
-            class="provenance-tag"
-            ${proj.url.startsWith('http') ? 'target="_blank" rel="noopener noreferrer"' : ''}
-            aria-label="View source or evidence for ${proj.solution}"
-          >
-            ${proj.tagLabel}
-          </a>
+          <div class="project-top-links">
+            ${
+              proj.liveUrl
+                ? `<a href="${proj.liveUrl}" target="_blank" rel="noopener noreferrer" class="provenance-tag live-tag" aria-label="Open live app for ${proj.solution}">Live App ↗</a>`
+                : ''
+            }
+            <a
+              href="${proj.url}"
+              class="provenance-tag"
+              ${proj.url.startsWith('http') ? 'target="_blank" rel="noopener noreferrer"' : ''}
+              aria-label="View source or evidence for ${proj.solution}"
+            >
+              ${proj.tagLabel}
+            </a>
+          </div>
         </div>
 
         <h3 class="home-project-title">${proj.solution}</h3>
@@ -358,13 +365,20 @@
             <span>·</span>
             <span>${proj.role || 'Systems & Analytics'}</span>
           </div>
-          <a
-            href="${proj.url}"
-            ${proj.url.startsWith('http') ? 'target="_blank" rel="noopener noreferrer"' : ''}
-            class="provenance-tag"
-          >
-            ${proj.tagLabel}
-          </a>
+          <div class="project-top-links">
+            ${
+              proj.liveUrl
+                ? `<a href="${proj.liveUrl}" target="_blank" rel="noopener noreferrer" class="provenance-tag live-tag">Live App ↗</a>`
+                : ''
+            }
+            <a
+              href="${proj.url}"
+              ${proj.url.startsWith('http') ? 'target="_blank" rel="noopener noreferrer"' : ''}
+              class="provenance-tag"
+            >
+              ${proj.tagLabel}
+            </a>
+          </div>
         </div>
 
         <div class="project-ps-banner">
@@ -636,7 +650,19 @@
                 </div>
                 <div class="cv-exp-dates">${proj.dates}</div>
               </div>
-              <div class="cv-exp-meta">${proj.meta}</div>
+              <div class="cv-exp-meta">
+                ${proj.meta}
+                ${
+                  proj.liveUrl
+                    ? ` · <a href="${proj.liveUrl}" target="_blank" rel="noopener noreferrer" class="inline-accent-link">Live App ↗</a>`
+                    : ''
+                }
+                ${
+                  proj.url
+                    ? ` · <a href="${proj.url}" target="_blank" rel="noopener noreferrer" class="inline-accent-link">GitHub ↗</a>`
+                    : ''
+                }
+              </div>
               <ul class="cv-bullets">
                 ${proj.bullets.map((b) => `<li>${b}</li>`).join('')}
               </ul>

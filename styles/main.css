@@ -3202,6 +3202,24 @@ ol.sources-list li:target {
   margin-bottom: 14px;
 }
 
+.project-top-links {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.provenance-tag.live-tag {
+  border-color: var(--accent-green-border);
+  color: var(--accent-green);
+  background: rgba(63, 185, 80, 0.08);
+}
+
+.provenance-tag.live-tag:hover {
+  background: rgba(63, 185, 80, 0.18);
+  color: #ffffff;
+}
+
 .home-project-index {
   color: var(--accent-orange);
   font-weight: 700;

@@ -93,6 +93,37 @@ window.PORTFOLIO_DATA = {
       outcome: "Functional multi-agent workflow turning prompts into validated deliverables with human checkpoint gates.",
     },
     {
+      id: "trait-atlas",
+      category: "github",
+      featured: true,
+      problem: "Career coaching tools rely on opaque black-box scoring, mandatory accounts, or weak privacy",
+      solution: "Trait Atlas · Account-Free Big Five, Archetype & O*NET Coaching Workspace",
+      tagLabel: "GitHub ↗",
+      tagType: "github",
+      year: "2026",
+      role: "System & Workflow Designer (agent-assisted implementation)",
+      url: "https://github.com/Dutch-panda/trait-atlas",
+      liveUrl: "https://dutch-panda.github.io/trait-atlas/",
+      scopeHeading: "Assessment Scoring, Privacy & Bilingual Architecture",
+      methodologyHeading: "Rule-Based Matching, PDF Reports & Coach Inbox",
+      pipeline: [
+        "IPIP Big Five & Archetypes",
+        "O*NET RIASEC Correlation",
+        "Transparent Rule Scoring",
+        "Client-Side PDF Reports",
+        "Encrypted D1 Coach Inbox",
+      ],
+      details:
+        "Designed an account-free, bilingual (English & Persian RTL) career exploration and coaching workspace running locally in the browser without external APIs or models. Combines the 300-item public-domain IPIP Big Five inventory, a 36-item archetype questionnaire, and O*NET 31.0 RIASEC interest profiles (Pearson correlation across 24 occupations), with client-side PDF reports and opt-in encrypted Cloudflare D1 storage for coach review.",
+      methodology: [
+        "Structured transparent, versioned scoring across 300 IPIP Big Five items (30 facets), 12 archetype themes, and participant-entered O*NET 31.0 RIASEC scores with explicit tie disclosure and non-predictive disclaimers.",
+        "Designed local-first draft persistence and client-side PDF generation (pdf-lib) for individual and combined bilingual coaching reports.",
+        "Directed agent-assisted implementation of opt-in encrypted Cloudflare D1 storage, Cloudflare Worker API, GitHub-authenticated coach inbox, and automated Node storage tests.",
+      ],
+      stack: ["JavaScript (ES Modules)", "Cloudflare Workers & D1", "pdf-lib (Client PDF)", "O*NET 31.0 / IPIP", "Bilingual EN / FA (RTL)", "GitHub Pages"],
+      outcome: "Live account-free coaching workspace generating bilingual PDF reports with opt-in encrypted coach handoff.",
+    },
+    {
       id: "news-update",
       category: "github",
       featured: true,
@@ -156,6 +187,11 @@ window.PORTFOLIO_DATA = {
   ],
 
   updates: [
+    {
+      date: "Nov 2026",
+      title: "Launched Trait Atlas — account-free bilingual Big Five, Archetype & O*NET career coaching workspace",
+      tag: "Live App",
+    },
     {
       date: "Nov 2026",
       title: "Published Personal News & Trends Digest (news-update) on GitHub — zero-LLM Python + Telegram + Pages engine",
@@ -278,11 +314,27 @@ window.PORTFOLIO_DATA = {
         current: true,
         dates: "Oct 2026 – Present",
         meta: "Open Source / Independent",
+        url: "https://github.com/Dutch-panda/BuildRelay",
         bullets: [
           "Designed an end-to-end multiagent workflow that turns a natural-language request into a software deliverable, with human review at phase completion.",
           "Defined system behavior, quality expectations and supporting features, including context persistence, project organization, linked result records and SQLite logging; refined the design through observed issues and feedback.",
           "Directed agent-assisted implementation and reviewed phase completion; agents performed most of the coding.",
           "Tested the workflow on a two-line natural-language request for an offline Python Flask app that collects HTML form responses and generates a question-and-answer PDF.",
+        ],
+      },
+      {
+        id: "proj-trait-atlas",
+        role: "System & Workflow Designer (agent-assisted implementation)",
+        org: "Trait Atlas (Career Exploration & Coaching Workspace)",
+        current: true,
+        dates: "Nov 2026 – Present",
+        meta: "Independent Project · Live Web App & GitHub · Bilingual EN/FA, Cloudflare Workers/D1, O*NET 31.0 & IPIP",
+        url: "https://github.com/Dutch-panda/trait-atlas",
+        liveUrl: "https://dutch-panda.github.io/trait-atlas/",
+        bullets: [
+          "Designed an account-free bilingual (English/Persian) career coaching workspace combining the 300-item public-domain IPIP Big Five inventory, a 36-item archetype questionnaire, and O*NET 31.0 RIASEC interest correlation across 24 occupational profiles.",
+          "Specified transparent versioned scoring rules, tie disclosures, local-first draft persistence, and client-side PDF report generation (pdf-lib) with zero external LLM or API dependencies.",
+          "Directed agent-assisted implementation of opt-in encrypted Cloudflare D1 storage, a Cloudflare Worker backend, and a GitHub-authenticated coach review inbox.",
         ],
       },
     ],
