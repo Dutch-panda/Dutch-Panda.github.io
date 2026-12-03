@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en" data-article-theme="navy">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Beyond Dashboard Theater: A BI Leader’s Guide to Designing with Data — Ehsan Negahdar</title>
+    <meta
+      name="description"
+      content="A practical reading of Designing with Data: connect business questions, user research and trustworthy experiments instead of treating dashboards as decisions."
+    />
+    <meta name="author" content="Ehsan Negahdar" />
+    <meta name="theme-color" content="#0b0b0d" />
+    <link
+      rel="canonical"
+      href="https://dutch-panda.github.io/blog/beyond-dashboard-theater-designing-with-data.html"
+    />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:url"
+      content="https://dutch-panda.github.io/blog/beyond-dashboard-theater-designing-with-data.html"
+    />
+    <meta
+      property="og:title"
+      content="Beyond Dashboard Theater: A BI Leader’s Guide to Designing with Data"
+    />
+    <meta
+      property="og:description"
+      content="A practical reading of Designing with Data: connect business questions, user research and trustworthy experiments instead of treating dashboards as decisions."
+    />
+    <meta property="og:image" content="https://dutch-panda.github.io/assets/logo-git-e.svg" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta
+      name="twitter:title"
+      content="Beyond Dashboard Theater: A BI Leader’s Guide to Designing with Data"
+    />
+    <meta
+      name="twitter:description"
+      content="A practical reading of Designing with Data: connect business questions, user research and trustworthy experiments instead of treating dashboards as decisions."
+    />
+    <meta name="twitter:image" content="https://dutch-panda.github.io/assets/logo-git-e.svg" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Beyond Dashboard Theater: A BI Leader’s Guide to Designing with Data",
+        "description": "A practical reading of Designing with Data: connect business questions, user research and trustworthy experiments instead of treating dashboards as decisions.",
+        "author": {
+          "@type": "Person",
+          "name": "Ehsan Negahdar",
+          "url": "https://dutch-panda.github.io/"
+        },
+        "datePublished": "2026-12-03",
+        "mainEntityOfPage": "https://dutch-panda.github.io/blog/beyond-dashboard-theater-designing-with-data.html"
+      }
+    </script>
+
+    <link rel="icon" type="image/svg+xml" href="../assets/logo-git-e.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles/main.css" />
+  </head>
+  <body data-page="blog-post">
+    <!-- Accessibility Skip to Main Content Link -->
+    <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+    <!-- Full-Viewport Architectural Blueprint Grid -->
+    <div class="ambient-grid" aria-hidden="true">
+      <div class="crosshair-mark ch-top" aria-hidden="true"></div>
+      <div class="crosshair-mark ch-left" aria-hidden="true"></div>
+      <div class="crosshair-mark ch-right" aria-hidden="true"></div>
+      <div class="crosshair-mark ch-bottom" aria-hidden="true"></div>
+    </div>
+
+    <!-- PERSISTENT TOP HEADER -->
+    <header class="site-header">
+      <div class="header-inner">
+        <a
+          href="../index.html"
+          class="brand-logo-btn"
+          aria-label="Home — Ehsan Negahdar"
+          title="Back to Home"
+        >
+          <img
+            src="../assets/logo-git-e.svg"
+            alt="Monochrome Git-Branch E Logo"
+            class="brand-logo-svg"
+          />
+        </a>
+
+        <button
+          type="button"
+          class="mobile-nav-toggle"
+          id="mobile-nav-toggle"
+          aria-expanded="false"
+          aria-controls="site-header-nav"
+          aria-label="Toggle navigation menu"
+        >
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+        </button>
+
+        <nav class="header-nav" id="site-header-nav" aria-label="Primary Navigation">
+          <a href="../projects.html" class="nav-link">Projects</a>
+          <a href="../cv.html" class="nav-link">CV</a>
+          <a href="../blog.html" class="nav-link active">Blog</a>
+          <a
+            href="https://github.com/Dutch-panda"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="nav-link"
+          >
+            GitHub ↗
+          </a>
+          <a
+            href="https://www.linkedin.com/in/ehsan-negahdar/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="nav-link"
+          >
+            LinkedIn ↗
+          </a>
+          <a href="../index.html#stage-hero" class="availability-pill" title="Send a direct note">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Available</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ARTICLE MAIN CONTAINER -->
+    <main class="subpage-main" id="main-content">
+      <div class="subpage-ActionBar">
+        <a href="../blog.html" class="stage-step-btn">← Back to Field Notes</a>
+        <div class="subpage-actions-right">
+          <div class="theme-switcher-group" role="group" aria-label="Blog theme selection">
+            <span class="theme-switcher-label">THEME:</span>
+            <button
+              type="button"
+              class="theme-btn"
+              data-theme="default"
+              title="Carbon Dark with High-Contrast Text"
+            >
+              High-Contrast
+            </button>
+            <button
+              type="button"
+              class="theme-btn active"
+              data-theme="navy"
+              title="VS Code Cobalt Navy Blue (Default)"
+            >
+              Cobalt Navy
+            </button>
+          </div>
+          <a
+            href="https://www.oreilly.com/library/view/designing-with-data/9781449334925/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="stage-step-btn"
+          >
+            O’Reilly Book Page ↗
+          </a>
+        </div>
+      </div>
+
+      <article class="stage-box blog-post-article">
+        <span class="box-corner-bl" aria-hidden="true"></span>
+        <span class="box-corner-br" aria-hidden="true"></span>
+
+        <header class="blog-post-header">
+          <div class="blog-meta-row">
+            <span class="blog-category">Book Overview // Business Analysis</span>
+            <span class="blog-meta-sep">•</span>
+            <span class="blog-date">Dec 2026</span>
+            <span class="blog-meta-sep">•</span>
+            <span class="read-time-pill">6 min read</span>
+            <span class="blog-meta-sep">•</span>
+            <span class="read-time-pill">Book Overview</span>
+          </div>
+          <h1 class="blog-post-h1">
+            Beyond Dashboard Theater: A BI Leader’s Guide to <em>Designing with Data</em>
+          </h1>
+          <div class="post-attribution-strip">
+            <div class="attribution-item">
+              <span class="attrib-label">AUTHOR</span>
+              <span class="attrib-val">Ehsan Negahdar</span>
+            </div>
+            <div class="attribution-item">
+              <span class="attrib-label">BOOK REFERENCED</span>
+              <span class="attrib-val">Designing with Data (King, Churchill &amp; Tan · O’Reilly, 2017)</span>
+            </div>
+            <div class="attribution-item">
+              <span class="attrib-label">TOPICS</span>
+              <span class="attrib-val">Business Intelligence · Experimentation · Decision-Making</span>
+            </div>
+          </div>
+        </header>
+
+        <div class="callout-card">
+          <div class="callout-heading">Core takeaway</div>
+          <p class="blog-body-p callout-p">
+            A dashboard can show what changed without explaining why it changed—or what an organization should do next. More reporting does not necessarily produce better decisions.
+          </p>
+        </div>
+
+        <section class="post-section" aria-label="Introduction">
+          <p class="blog-body-p">
+            <em>Designing with Data: Improving the User Experience with A/B Testing</em>, by Rochelle King, Elizabeth F. Churchill and Caitlin Tan, offers a useful lens for closing that gap. Published by O’Reilly in 2017, it connects design, research and experimentation rather than treating analytics as a reporting layer added after a product is built.<a href="#source-1" aria-label="Reference 1" class="citation-ref">[1]</a>
+          </p>
+          <p class="blog-body-p">
+            For BI and business-analysis teams, its relevance extends beyond interface testing. The underlying question is how to organize evidence so that it informs a decision.
+          </p>
+        </section>
+
+        <section class="post-section" aria-labelledby="between-certainty-and-tunnel-vision">
+          <h2 class="post-h2" id="between-certainty-and-tunnel-vision">
+            Between executive certainty and metric tunnel vision
+          </h2>
+          <p class="blog-body-p">
+            One familiar problem is the HiPPO: the Highest Paid Person’s Opinion. Seniority can settle a debate before the underlying assumption has been tested. Experience is useful for generating hypotheses; it is not a substitute for evidence about their effects.<a href="#source-2" aria-label="Reference 2" class="citation-ref">[2]</a>
+          </p>
+          <p class="blog-body-p">
+            The opposite problem is treating a measurable improvement as sufficient justification on its own. A higher click-through rate may not mean users complete their task more successfully. A faster onboarding flow may increase registrations while leaving new users less prepared to use the service.
+          </p>
+          <p class="blog-body-p">
+            The alternative is not to remove judgment. It is to make the reasoning explicit: whose problem is being addressed, what outcome matters, and what evidence would justify changing course?
+          </p>
+        </section>
+
+        <section class="post-section" aria-labelledby="data-driven-to-data-aware">
+          <h2 class="post-h2" id="data-driven-to-data-aware">
+            From data-driven activity to data-aware design
+          </h2>
+          <p class="blog-body-p">
+            The book discusses different ways of working with data and devotes a chapter to creating a data-aware design environment. It also gives mixed methods—combining different kinds of evidence—a place in the design process.<a href="#source-1" aria-label="Reference 1" class="citation-ref">[1]</a>
+          </p>
+          <p class="blog-body-p">
+            The following comparison is an application to BI practice, not a verbatim framework or a claim that every “data-driven” team works badly:
+          </p>
+          <div
+            class="table-responsive-container"
+            role="region"
+            aria-label="Comparison of narrow optimization versus a broader data-aware practice"
+            tabindex="0"
+          >
+            <table class="data-table">
+              <caption>
+                BI practice comparison: narrow metric optimization vs. a broader, data-aware practice
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Narrow optimization</th>
+                  <th scope="col">A broader, data-aware practice</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Start with a metric that is easy to move.</td>
+                  <td>Start with a user problem and a business decision.</td>
+                </tr>
+                <tr>
+                  <td>Treat behavioral telemetry as the whole explanation.</td>
+                  <td>Combine behavioral measures with research into needs and experience.</td>
+                </tr>
+                <tr>
+                  <td>Refine an existing solution indefinitely.</td>
+                  <td>Consider whether a different solution or problem framing is needed.</td>
+                </tr>
+                <tr>
+                  <td>Record only successful changes.</td>
+                  <td>Preserve informative negative and inconclusive results too.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="blog-body-p">
+            Data collection itself involves choices. What gets instrumented, which users are represented and which outcomes are omitted shape what a team can learn.
+          </p>
+        </section>
+
+        <section class="post-section" aria-labelledby="how-the-book-develops">
+          <h2 class="post-h2" id="how-the-book-develops">How the book develops the argument</h2>
+          <p class="blog-body-p">
+            The publisher’s contents outline eight chapters. The opening chapters introduce a data mindset, data types, experimentation, sampling, metrics and hypotheses. Chapter 3 establishes a framework with three phases: definition, execution and analysis. Chapters 4–6 develop those phases; Chapter 7 addresses the organizational environment; Chapter 8 includes ethical considerations.<a href="#source-1" aria-label="Reference 1" class="citation-ref">[1]</a>
+          </p>
+          <p class="blog-body-p">Read together, these sections connect three responsibilities:</p>
+          <ul class="post-bullets">
+            <li>Define the question before selecting a test.</li>
+            <li>Design an experience and measurement approach that can answer it.</li>
+            <li>Interpret the result in its practical and organizational context.</li>
+          </ul>
+
+          <figure class="article-diagram-figure">
+            <svg
+              class="project-diagram-svg"
+              viewBox="0 0 760 150"
+              role="img"
+              aria-label="Experimentation cycle diagram: Define leads to Execute, Execute leads to Analyze, Analyze leads to Learn, and a return loop connects Learn back to Define."
+            >
+              <defs>
+                <marker
+                  id="dwd-arrow"
+                  viewBox="0 0 10 10"
+                  refX="8"
+                  refY="5"
+                  markerWidth="6"
+                  markerHeight="6"
+                  orient="auto-start-reverse"
+                >
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#ff7b29" />
+                </marker>
+                <marker
+                  id="dwd-loop-arrow"
+                  viewBox="0 0 10 10"
+                  refX="8"
+                  refY="5"
+                  markerWidth="6"
+                  markerHeight="6"
+                  orient="auto-start-reverse"
+                >
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399" />
+                </marker>
+              </defs>
+              <g font-family="JetBrains Mono, monospace" text-anchor="middle">
+                <rect x="20" y="20" width="150" height="58" rx="6" fill="#14161d" stroke="#2d3342" />
+                <text x="95" y="45" fill="#f3f4f6" font-size="12" font-weight="600">01. Define</text>
+                <text x="95" y="63" fill="#9ca3af" font-size="9.5">Decision &amp; Hypothesis</text>
+                <line
+                  x1="170"
+                  y1="49"
+                  x2="206"
+                  y2="49"
+                  stroke="#ff7b29"
+                  stroke-width="1.6"
+                  marker-end="url(#dwd-arrow)"
+                />
+
+                <rect x="210" y="20" width="150" height="58" rx="6" fill="#14161d" stroke="#2d3342" />
+                <text x="285" y="45" fill="#f3f4f6" font-size="12" font-weight="600">02. Execute</text>
+                <text x="285" y="63" fill="#9ca3af" font-size="9.5">Design &amp; Measure</text>
+                <line
+                  x1="360"
+                  y1="49"
+                  x2="396"
+                  y2="49"
+                  stroke="#ff7b29"
+                  stroke-width="1.6"
+                  marker-end="url(#dwd-arrow)"
+                />
+
+                <rect x="400" y="20" width="150" height="58" rx="6" fill="#14161d" stroke="#2d3342" />
+                <text x="475" y="45" fill="#f3f4f6" font-size="12" font-weight="600">03. Analyze</text>
+                <text x="475" y="63" fill="#9ca3af" font-size="9.5">Evidence &amp; Context</text>
+                <line
+                  x1="550"
+                  y1="49"
+                  x2="586"
+                  y2="49"
+                  stroke="#ff7b29"
+                  stroke-width="1.6"
+                  marker-end="url(#dwd-arrow)"
+                />
+
+                <rect x="590" y="20" width="150" height="58" rx="6" fill="#14161d" stroke="#34d399" />
+                <text x="665" y="45" fill="#34d399" font-size="12" font-weight="600">04. Learn</text>
+                <text x="665" y="63" fill="#9ca3af" font-size="9.5">Retain &amp; Reframe</text>
+
+                <!-- Return loop from Learn back to Define -->
+                <path
+                  d="M 665 78 L 665 118 Q 665 126 657 126 L 103 126 Q 95 126 95 118 L 95 82"
+                  fill="none"
+                  stroke="#34d399"
+                  stroke-width="1.5"
+                  stroke-dasharray="5 4"
+                  marker-end="url(#dwd-loop-arrow)"
+                />
+                <text x="380" y="117" fill="#34d399" font-size="9.5">
+                  Preserve findings (including negative &amp; inconclusive results) to inform the next question
+                </text>
+              </g>
+            </svg>
+            <figcaption class="article-diagram-caption">
+              An editorial summary of the experimentation cycle; informed by <em>Designing with Data</em>.
+            </figcaption>
+          </figure>
+
+          <p class="blog-body-p">
+            Randomized controlled experiments can support causal inference when their design and execution are sound. They do not answer every strategic question, explain every user motivation or remove the need to judge whether an intervention is acceptable.<a href="#source-2" aria-label="Reference 2" class="citation-ref">[2]</a>
+          </p>
+        </section>
+
+        <section class="post-section" aria-labelledby="four-implications">
+          <h2 class="post-h2" id="four-implications">
+            Four practical implications for BI and analytics teams
+          </h2>
+
+          <h3 class="post-h3" id="implication-1">
+            1. Connect outcome metrics, proxies and guardrails
+          </h3>
+          <p class="blog-body-p">
+            Begin with the outcome the organization actually values. If that outcome takes time to observe, a faster proxy may help—but its relationship to the desired outcome needs justification and periodic review.
+          </p>
+          <p class="blog-body-p">
+            Add guardrails for plausible harms. For a booking service, a shorter completion time might be useful alongside booking accuracy, cancellation rates and support requests. This is an illustrative example, not a reported client result.
+          </p>
+          <p class="blog-body-p">
+            The point is not to collect every metric. It is to make trade-offs visible before a favorable number becomes a success story.
+          </p>
+
+          <h3 class="post-h3" id="implication-2">
+            2. Check whether the measurement system is trustworthy
+          </h3>
+          <p class="blog-body-p">
+            An A/A test assigns users to nominally different groups that receive the same experience. It can help assess allocation and measurement behavior.<a href="#source-2" aria-label="Reference 2" class="citation-ref">[2]</a>
+          </p>
+          <p class="blog-body-p">
+            An isolated statistically significant difference does not automatically prove the pipeline is broken. Chance findings can occur under a correctly calibrated test, and inspecting many metrics increases opportunities to find one. Persistent anomalies, allocation mismatches and unexpected false-positive patterns warrant investigation.
+          </p>
+          <p class="blog-body-p">
+            Tracking audits and allocation checks belong alongside A/A tests; no single diagnostic establishes that an experimentation platform is trustworthy.
+          </p>
+
+          <h3 class="post-h3" id="implication-3">
+            3. Plan duration around the question and traffic patterns
+          </h3>
+          <p class="blog-body-p">
+            Tests often need to cover complete weekly cycles because weekday and weekend users may behave differently. Experimentation guidance recommends considering these effects rather than relying only on the speed at which a sample accumulates.<a href="#source-2" aria-label="Reference 2" class="citation-ref">[2]</a>
+          </p>
+          <p class="blog-body-p">
+            But seven-day multiples are not a universal guarantee. Duration also depends on sample size, the effect worth detecting, delayed outcomes, novelty or learning effects, and the decision method.
+          </p>
+          <p class="blog-body-p">
+            For a fixed-horizon test, avoid declaring success simply because a repeatedly checked result first crosses a significance threshold. Use a predefined decision point or a suitable sequential method.<a href="#source-3" aria-label="Reference 3" class="citation-ref">[3]</a>
+          </p>
+
+          <h3 class="post-h3" id="implication-4">
+            4. Make room for alternatives, not just refinements
+          </h3>
+          <p class="blog-body-p">
+            The book’s contents explicitly address exploration versus evaluation, global versus local design questions, and avoiding local maxima.<a href="#source-1" aria-label="Reference 1" class="citation-ref">[1]</a>
+          </p>
+          <p class="blog-body-p">
+            For BI teams, the implication is to distinguish improving a chosen solution from asking whether it is the right solution. A clearer dashboard may help an existing workflow; changing the workflow may address a larger problem.
+          </p>
+          <p class="blog-body-p">
+            Preserve the question, hypothesis, relevant results, limitations and resulting decision. An experiment that does not support a proposed change can still be informative. A statistically inconclusive result, however, is not proof that no meaningful effect exists.
+          </p>
+        </section>
+
+        <section class="post-section" aria-labelledby="evidence-governance">
+          <h2 class="post-h2" id="evidence-governance">Evidence also needs governance</h2>
+          <p class="blog-body-p">
+            Experimentation is an organizational practice, not just a statistical technique. Teams need shared definitions, review responsibilities and a way to retain learning. They also need ethical judgment about data collection, privacy, consent and potential harm.
+          </p>
+          <p class="blog-body-p">
+            A measurable result cannot by itself justify an intervention. Nor should an inconclusive test be rewritten as a win to satisfy a delivery target.
+          </p>
+        </section>
+
+        <section class="post-section" aria-labelledby="bi-opportunity">
+          <h2 class="post-h2" id="bi-opportunity">
+            The BI opportunity: improve the decision, not just the report
+          </h2>
+          <p class="blog-body-p">
+            <em>Designing with Data</em> is useful for readers who want to connect analytics with product and design decisions. Its organizing framework makes the work around an experiment visible: framing the question, designing the intervention, interpreting evidence and creating conditions for learning.
+          </p>
+          <p class="blog-body-p">
+            For BI leaders, the practical takeaway is straightforward: before commissioning another dashboard, identify the decision it should improve—and what evidence would genuinely change that decision.
+          </p>
+        </section>
+
+        <section class="post-section" aria-labelledby="references">
+          <h2 class="post-h2" id="references">References</h2>
+          <ol class="post-bullets sources-list">
+            <li id="source-1">
+              King, R., Churchill, E. F., and Tan, C.
+              <em>Designing with Data: Improving the User Experience with A/B Testing</em>. O’Reilly Media, 2017.
+              <a
+                href="https://www.oreilly.com/library/view/designing-with-data/9781449334925/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Publisher overview and contents</a
+              >.
+            </li>
+            <li id="source-2">
+              Kohavi, R., Henne, R. M., and Sommerfield, D.
+              <em>Practical Guide to Controlled Experiments on the Web: Listen to Your Customers not to the HiPPO</em>.
+              <a
+                href="https://ai.stanford.edu/~ronnyk/GuideControlledExperiments.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Author-hosted paper</a
+              >.
+            </li>
+            <li id="source-3">
+              Dmitriev, P., Gupta, S., Kim, D. W., and Vaz, G.
+              <em>A Dirty Dozen: Twelve Common Metric Interpretation Pitfalls in Online Controlled Experiments</em>. KDD, 2017.
+              <a
+                href="https://www.microsoft.com/en-us/research/wp-content/uploads/2020/08/2017-08-KDDMetricInterpretationPitfalls.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Microsoft-hosted paper</a
+              >, especially Section 5.6 on continuous monitoring and early stopping.
+            </li>
+          </ol>
+        </section>
+
+        <footer class="blog-post-footer">
+          <div class="post-footer-box">
+            <h3 class="footer-box-title">Related reading</h3>
+            <p class="blog-body-p">
+              For a separate design note on making requirements, handoffs and review evidence explicit inside an experimental software workflow, see the BuildRelay article below.
+            </p>
+            <div class="footer-links-row">
+              <a href="./beyond-the-prompt-buildrelay.html" class="stage-step-btn">
+                Designing BuildRelay: Requirements, Review &amp; Human Judgment →
+              </a>
+              <a href="../blog.html" class="stage-step-btn">← All articles</a>
+            </div>
+          </div>
+        </footer>
+      </article>
+    </main>
+
+    <!-- PERSISTENT BOTTOM STATUS TICKER -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-left">
+          <span class="footer-owner-credit"
+            >© 2026 <strong class="footer-owner-name">Ehsan Negahdar</strong> · Systems &amp; Solution Design</span
+          >
+          <span class="footer-sep">|</span>
+          <span class="footer-label">Latest Updates — Nov 2026</span>
+          <span class="footer-sep">|</span>
+          <button
+            type="button"
+            id="footer-dispatch-btn"
+            class="footer-dispatch-btn"
+            title="Click to cycle recent dispatches"
+          ></button>
+        </div>
+
+        <div class="footer-right">
+          <a
+            href="../assets/Ehsan-Negahdar-CV.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer-contact-trigger"
+          >
+            CV PDF ↗
+          </a>
+          <span class="footer-sep">|</span>
+          <button type="button" class="footer-contact-trigger" data-copy-email>
+            Direct contact
+          </button>
+        </div>
+      </div>
+    </footer>
+
+    <div id="toast-banner" class="toast-banner" role="status" aria-live="polite"></div>
+
+    <script src="../scripts/data.js"></script>
+    <script src="../scripts/app.js"></script>
+    <script>
+      // Interactive Theme Switcher for Article Reading
+      (function () {
+        const buttons = document.querySelectorAll('.theme-btn');
+        const root = document.documentElement;
+
+        function applyTheme(theme) {
+          root.removeAttribute('data-article-theme');
+          if (theme === 'navy') {
+            root.setAttribute('data-article-theme', 'navy');
+          } else if (theme === 'default') {
+            // explicit high-contrast
+          } else {
+            root.setAttribute('data-article-theme', 'navy');
+            theme = 'navy';
+          }
+          buttons.forEach((btn) => {
+            btn.classList.toggle('active', btn.getAttribute('data-theme') === theme);
+          });
+          try {
+            localStorage.setItem('preferred-post-theme', theme);
+          } catch (e) {}
+        }
+
+        buttons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            applyTheme(btn.getAttribute('data-theme'));
+          });
+        });
+
+        try {
+          const saved = localStorage.getItem('preferred-post-theme');
+          applyTheme(saved || 'navy');
+        } catch (e) {
+          applyTheme('navy');
+        }
+      })();
+    </script>
+  </body>
+</html>

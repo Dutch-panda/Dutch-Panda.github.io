@@ -1239,6 +1239,7 @@ body {
 .subpage-actions-right {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 10px;
 }
 
@@ -2375,6 +2376,31 @@ body {
   border-bottom: 1px solid var(--border-hairline);
 }
 
+.post-h3 {
+  font-size: 1.08rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  margin: 26px 0 10px;
+}
+
+.article-diagram-figure {
+  margin: 24px 0;
+  padding: 18px 18px 14px;
+  background: rgba(14, 15, 20, 0.72);
+  border: 1px solid var(--border-default);
+  border-radius: 6px;
+}
+
+.article-diagram-caption {
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  text-align: center;
+  line-height: 1.5;
+}
+
 .terminal-block {
   background: #090a0d;
   border: 1px solid var(--border-default);
@@ -2610,10 +2636,21 @@ ol.sources-list li:target {
 
 @media (max-width: 768px) {
   .blog-post-article {
-    padding: 24px 20px;
+    padding: 24px 18px;
+    max-width: 100%;
+    overflow-x: hidden;
   }
   .blog-post-h1 {
-    font-size: 1.6rem;
+    font-size: 1.55rem;
+    overflow-wrap: break-word;
+  }
+  .attribution-item {
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+  .theme-switcher-group {
+    flex-wrap: wrap;
+    max-width: 100%;
   }
   .persona-grid {
     grid-template-columns: 1fr;

@@ -757,8 +757,7 @@
 
           <div class="blog-meta-row">
             <span class="blog-category">${escapeHtml(post.category)}</span>
-            <span class="blog-meta-sep">•</span>
-            <span class="blog-date">${escapeHtml(post.date)}</span>
+            ${post.date ? `<span class="blog-meta-sep">•</span><span class="blog-date">${escapeHtml(post.date)}</span>` : ''}
             <span class="blog-meta-sep">•</span>
             <span class="read-time-pill">${escapeHtml(post.readTime)}</span>
             ${post.badge ? `<span class="blog-meta-sep">•</span><span class="read-time-pill">${escapeHtml(post.badge)}</span>` : ''}
@@ -797,16 +796,22 @@
 
           <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 20px;">
             <a href="${post.slug}" class="drawer-action-btn">
-              Read Case Study →
+              ${escapeHtml(post.ctaLabel || 'Read Article →')}
             </a>
+            ${
+              post.secondaryUrl
+                ? `
             <a
-              href="https://github.com/Dutch-panda/BuildRelay"
+              href="${post.secondaryUrl}"
               target="_blank"
               rel="noopener noreferrer"
               class="stage-step-btn"
             >
-              GitHub Repository ↗
+              ${escapeHtml(post.secondaryLabel || 'External Link ↗')}
             </a>
+            `
+                : ''
+            }
           </div>
         </article>
       `

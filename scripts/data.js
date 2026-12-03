@@ -187,6 +187,11 @@ window.PORTFOLIO_DATA = {
 
   updates: [
     {
+      date: "Dec 2026",
+      title: "Published book overview: Beyond Dashboard Theater — Designing with Data",
+      tag: "Blog",
+    },
+    {
       date: "Nov 2026",
       title: "Published Trait Atlas — bilingual prototype for career exploration and coaching",
       tag: "Prototype",
@@ -426,6 +431,24 @@ window.PORTFOLIO_DATA = {
 
   blogPosts: [
     {
+      id: "beyond-dashboard-theater-designing-with-data",
+      category: "Book Overview // Business Analysis",
+      date: "Dec 2026",
+      readTime: "6 min read",
+      badge: "Book Overview",
+      title: "Beyond Dashboard Theater: A BI Leader’s Guide to Designing with Data",
+      slug: "./blog/beyond-dashboard-theater-designing-with-data.html",
+      ctaLabel: "Read Overview →",
+      summary:
+        "A practical reading of Designing with Data: connect business questions, user research and trustworthy experiments instead of treating dashboards as decisions.",
+      tags: ["Business Intelligence", "Experimentation", "Decision-Making", "Book Overview"],
+      highlights: [
+        "Between executive certainty (HiPPO) and metric tunnel vision: making reasoning and trade-offs explicit",
+        "Connecting outcome metrics, proxies, guardrails, A/A diagnostics and valid stopping rules",
+        "Preserving negative and inconclusive results as part of organizational evidence governance",
+      ],
+    },
+    {
       id: "beyond-the-prompt-buildrelay",
       category: "Design Notes // Experimental Project",
       date: "Nov 2026",
@@ -433,6 +456,9 @@ window.PORTFOLIO_DATA = {
       badge: "BuildRelay",
       title: "Designing BuildRelay: Requirements, Review and Human Judgment in an Agent Workflow",
       slug: "./blog/beyond-the-prompt-buildrelay.html",
+      ctaLabel: "Read Case Study →",
+      secondaryUrl: "https://github.com/Dutch-panda/BuildRelay",
+      secondaryLabel: "GitHub Repository ↗",
       summary:
         "Design notes on an experimental agent workflow: clarifying requirements, separating responsibilities, and combining automated checks with human review.",
       tags: ["Multi-Agent Workflows", "System Design", "BuildRelay", "Process Supervision", "Human-in-the-Loop"],
