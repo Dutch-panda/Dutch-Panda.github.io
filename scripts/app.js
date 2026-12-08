@@ -646,7 +646,7 @@
               <div class="cv-exp-head">
                 <div class="cv-exp-role">
                   ${proj.role} · <span class="org">${proj.org}</span>
-                  ${proj.current ? '<span class="cv-current-tag">Showcase</span>' : ''}
+                  ${proj.badge ? `<span class="cv-current-tag">${escapeHtml(proj.badge)}</span>` : ''}
                 </div>
                 <div class="cv-exp-dates">${proj.dates}</div>
               </div>
@@ -680,7 +680,11 @@
             <div class="cv-exp-entry" id="${exp.id || 'exp-' + exp.org.toLowerCase().replace(/[^a-z0-9]+/g, '-')}">
               <div class="cv-exp-head">
                 <div class="cv-exp-role">
-                  ${exp.role} · <span class="org">${exp.org}</span>
+                  ${exp.role} · ${
+                    exp.url
+                      ? `<a href="${exp.url}" target="_blank" rel="noopener noreferrer" class="org" style="text-decoration: none;">${exp.org} ↗</a>`
+                      : `<span class="org">${exp.org}</span>`
+                  }
                   ${exp.current ? '<span class="cv-current-tag">Current</span>' : ''}
                 </div>
                 <div class="cv-exp-dates">${exp.dates}</div>
