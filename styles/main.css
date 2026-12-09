@@ -2263,6 +2263,80 @@ body {
   color: #38bdf8 !important;
 }
 
+[data-article-theme="navy"] .site-header {
+  background: rgba(11, 21, 40, 0.94);
+}
+
+[data-article-theme="navy"] .site-footer {
+  background: rgba(11, 21, 40, 0.96);
+}
+
+[data-article-theme="navy"] .header-nav.is-open,
+[data-article-theme="navy"] .site-header.nav-open .header-nav {
+  background: rgba(11, 21, 40, 0.98);
+}
+
+[data-article-theme="navy"] .hero-box {
+  background-color: #0d1930 !important;
+  background-image: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.11), transparent 58%) !important;
+  border-color: rgba(56, 189, 248, 0.34) !important;
+}
+
+[data-article-theme="navy"] .home-project-card {
+  background: #13223f;
+  border-color: rgba(56, 189, 248, 0.25);
+}
+
+[data-article-theme="navy"] .home-project-card:hover {
+  border-color: rgba(255, 123, 41, 0.55);
+}
+
+[data-article-theme="navy"] .project-ps-banner,
+[data-article-theme="navy"] .project-diagram-wrap,
+[data-article-theme="navy"] .article-diagram-figure,
+[data-article-theme="navy"] .roadmap-card {
+  background: rgba(11, 21, 40, 0.68);
+  border-color: rgba(56, 189, 248, 0.22);
+}
+
+/* Global Header Theme Toggle */
+.nav-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-strong);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  cursor: pointer;
+  transition: border-color 180ms ease, color 180ms ease, background 180ms ease;
+}
+
+.nav-theme-toggle:hover {
+  color: var(--text-primary);
+  border-color: var(--accent-orange-border);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.theme-swatch {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #181a20;
+  border: 1.5px solid #9ca3af;
+  flex-shrink: 0;
+}
+
+[data-article-theme="navy"] .theme-swatch {
+  background: #1d4ed8;
+  border-color: #38bdf8;
+  box-shadow: 0 0 6px rgba(56, 189, 248, 0.55);
+}
+
 /* 3. Deep Abyss (VS Code Abyss / Midnight Blue Inspired) */
 [data-article-theme="abyss"] {
   --bg-canvas: #050814;
@@ -3268,6 +3342,116 @@ ol.sources-list li:target {
   color: var(--text-primary);
   margin: 0 0 8px 0;
   line-height: 1.35;
+}
+
+/* Unified 3-Second Recruiter Scan Header & Collapsible Deep Dive */
+.project-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  margin-bottom: 8px;
+}
+
+.project-card-name {
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1.25;
+}
+
+.project-case-name {
+  font-size: 1.65rem;
+}
+
+.project-status-badge {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 999px;
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+
+.project-what-it-does {
+  font-size: 1.02rem;
+  font-weight: 450;
+  color: #e2e8f0;
+  line-height: 1.55;
+  margin: 0 0 18px 0;
+  max-width: 74ch;
+}
+
+.project-deep-dive {
+  margin-top: 16px;
+  border: 1px solid var(--border-hairline);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.project-deep-dive-summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 10px 14px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  user-select: none;
+  transition: color 180ms ease, background 180ms ease;
+}
+
+.project-deep-dive-summary::-webkit-details-marker {
+  display: none;
+}
+
+.project-deep-dive-summary::before {
+  content: "▸";
+  color: var(--accent-orange);
+  font-size: 0.85rem;
+  transition: transform 180ms ease;
+}
+
+.project-deep-dive[open] .project-deep-dive-summary::before {
+  transform: rotate(90deg);
+}
+
+.project-deep-dive-summary:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.project-deep-dive-body {
+  padding: 14px 16px 16px;
+  border-top: 1px solid var(--border-hairline);
+}
+
+[data-article-theme="navy"] .project-deep-dive {
+  background: rgba(11, 21, 40, 0.55);
+  border-color: rgba(56, 189, 248, 0.22);
+}
+
+.project-visual-map {
+  margin: 0 0 16px 0;
+  padding: 14px 16px;
+  border-radius: 8px;
+  background: rgba(9, 13, 24, 0.72);
+  border: 1px solid var(--border-hairline);
+  overflow-x: auto;
+}
+
+[data-article-theme="navy"] .project-visual-map {
+  background: rgba(7, 15, 30, 0.75);
+  border-color: rgba(56, 189, 248, 0.24);
 }
 
 .home-project-problem {

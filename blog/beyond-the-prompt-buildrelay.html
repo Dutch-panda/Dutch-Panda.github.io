@@ -9,7 +9,7 @@
       content="Design notes on an experimental agent workflow: clarifying requirements, separating responsibilities and combining automated checks with human review."
     />
     <meta name="author" content="Ehsan Negahdar" />
-    <meta name="theme-color" content="#0b0b0d" />
+    <meta name="theme-color" content="#0b1528" />
     <link rel="canonical" href="https://dutch-panda.github.io/blog/beyond-the-prompt-buildrelay.html" />
 
     <!-- Open Graph / Facebook -->
@@ -116,6 +116,17 @@
           >
             LinkedIn ↗
           </a>
+          <button
+            type="button"
+            class="nav-theme-toggle"
+            id="site-theme-toggle"
+            aria-label="Switch color theme"
+            aria-pressed="true"
+            title="Theme: Cobalt Navy (click for High-Contrast Carbon)"
+          >
+            <span class="theme-swatch" aria-hidden="true"></span>
+            <span class="theme-toggle-text">Cobalt</span>
+          </button>
           <a href="../index.html#stage-hero" class="availability-pill" title="Send a direct note">
             <span class="status-dot" aria-hidden="true"></span>
             <span>Available</span>
@@ -129,11 +140,6 @@
       <div class="subpage-ActionBar">
         <a href="../blog.html" class="stage-step-btn">← Back to Field Notes</a>
         <div class="subpage-actions-right">
-          <div class="theme-switcher-group" role="group" aria-label="Blog theme selection">
-            <span class="theme-switcher-label">THEME:</span>
-            <button type="button" class="theme-btn" data-theme="default" title="Carbon Dark with High-Contrast Text">High-Contrast</button>
-            <button type="button" class="theme-btn active" data-theme="navy" title="VS Code Cobalt Navy Blue (Default)">Cobalt Navy</button>
-          </div>
           <a
             href="https://github.com/Dutch-panda/BuildRelay"
             target="_blank"
@@ -326,47 +332,5 @@ Human review: decisions and delivery in interactive use</code></pre>
 
     <script src="../scripts/data.js"></script>
     <script src="../scripts/app.js"></script>
-    <script>
-      // Interactive Theme Switcher for Article Reading
-      (function() {
-        const buttons = document.querySelectorAll('.theme-btn');
-        const root = document.documentElement;
-        
-        function applyTheme(theme) {
-          root.removeAttribute('data-article-theme');
-          // For individual post, navy is default unless explicitly set to default (high-contrast)
-          if (theme === 'navy') {
-            root.setAttribute('data-article-theme', 'navy');
-          } else if (theme === 'default') {
-            // explicit high-contrast
-          } else {
-            // fallback default for blog post is navy
-            root.setAttribute('data-article-theme', 'navy');
-            theme = 'navy';
-          }
-          buttons.forEach(btn => {
-            btn.classList.toggle('active', btn.getAttribute('data-theme') === theme);
-          });
-          try {
-            localStorage.setItem('preferred-post-theme', theme);
-          } catch (e) {}
-        }
-
-        buttons.forEach(btn => {
-          btn.addEventListener('click', () => {
-            const theme = btn.getAttribute('data-theme');
-            applyTheme(theme);
-          });
-        });
-
-        // Initialize: default is cobalt navy unless user previously chose otherwise
-        try {
-          const saved = localStorage.getItem('preferred-post-theme');
-          applyTheme(saved || 'navy');
-        } catch (e) {
-          applyTheme('navy');
-        }
-      })();
-    </script>
   </body>
 </html>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-article-theme="navy">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,7 +9,7 @@
       content="Field notes and dispatches on AI Solution Design, Systems Architecture, and Process Optimization by Ehsan Negahdar."
     />
     <meta name="author" content="Ehsan Negahdar" />
-    <meta name="theme-color" content="#0b0b0d" />
+    <meta name="theme-color" content="#0b1528" />
     <link rel="canonical" href="https://dutch-panda.github.io/blog.html" />
 
     <!-- Open Graph / Facebook -->
@@ -101,6 +101,17 @@
           >
             LinkedIn ↗
           </a>
+          <button
+            type="button"
+            class="nav-theme-toggle"
+            id="site-theme-toggle"
+            aria-label="Switch color theme"
+            aria-pressed="true"
+            title="Theme: Cobalt Navy (click for High-Contrast Carbon)"
+          >
+            <span class="theme-swatch" aria-hidden="true"></span>
+            <span class="theme-toggle-text">Cobalt</span>
+          </button>
           <a href="./index.html#stage-hero" class="availability-pill" title="Send a direct note">
             <span class="status-dot" aria-hidden="true"></span>
             <span>Available</span>
@@ -114,12 +125,7 @@
       <div class="subpage-ActionBar">
         <a href="./index.html" class="stage-step-btn">← Back to Overview</a>
         <div class="subpage-actions-right">
-          <div class="theme-switcher-group" role="group" aria-label="Blog theme selection">
-            <span class="theme-switcher-label">THEME:</span>
-            <button type="button" class="theme-btn active" data-theme="default" title="Carbon Dark with High-Contrast Text">High-Contrast</button>
-            <button type="button" class="theme-btn" data-theme="navy" title="VS Code Cobalt Navy Blue">Cobalt Navy</button>
-          </div>
-          <span class="section-step-badge">FIELD NOTES &amp; DISPATCHES // NOV 2026</span>
+          <span class="section-step-badge">FIELD NOTES &amp; DISPATCHES // DEC 2026</span>
         </div>
       </div>
 
@@ -189,37 +195,5 @@
 
     <script src="./scripts/data.js"></script>
     <script src="./scripts/app.js"></script>
-    <script>
-      // Blog Theme Switcher
-      (function() {
-        const buttons = document.querySelectorAll('.theme-btn');
-        const root = document.documentElement;
-        
-        function applyTheme(theme) {
-          root.removeAttribute('data-article-theme');
-          if (theme && theme !== 'default') {
-            root.setAttribute('data-article-theme', theme);
-          }
-          buttons.forEach(btn => {
-            btn.classList.toggle('active', btn.getAttribute('data-theme') === theme);
-          });
-          try {
-            localStorage.setItem('preferred-blog-theme', theme);
-          } catch (e) {}
-        }
-
-        buttons.forEach(btn => {
-          btn.addEventListener('click', () => {
-            const theme = btn.getAttribute('data-theme');
-            applyTheme(theme);
-          });
-        });
-
-        try {
-          const saved = localStorage.getItem('preferred-blog-theme');
-          if (saved) applyTheme(saved);
-        } catch (e) {}
-      })();
-    </script>
   </body>
 </html>

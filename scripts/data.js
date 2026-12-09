@@ -64,6 +64,10 @@ window.PORTFOLIO_DATA = {
     // =========================================================================
     {
       id: "buildrelay",
+      name: "BuildRelay",
+      statusBadge: "Experimental",
+      summaryLine:
+        "Turns a natural-language brief into a structured software deliverable with automated checks and human review checkpoints.",
       category: "github",
       featured: true,
       problem: "Fragmented multi-step engineering requests & unverified task handoffs",
@@ -94,6 +98,10 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: "trait-atlas",
+      name: "Trait Atlas",
+      statusBadge: "Prototype",
+      summaryLine:
+        "Account-free bilingual (EN/FA) career coaching prototype combining Big Five, archetypes, and O*NET interests with local PDF reports.",
       category: "github",
       featured: true,
       problem: "Career coaching tools rely on opaque black-box scoring, mandatory accounts, or weak privacy",
@@ -124,6 +132,10 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: "news-update",
+      name: "Personal News & Trends Digest",
+      statusBadge: "Zero-LLM Automation",
+      summaryLine:
+        "Zero-LLM Python engine delivering 3x-daily and on-demand Telegram news briefs plus a searchable GitHub Pages archive.",
       category: "github",
       featured: true,
       problem: "Information overload across scattered tech, AI, and market feeds without LLM API costs",
@@ -154,10 +166,14 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: "periodic-table-practice",
+      name: "Element-by-Element",
+      statusBadge: "Offline-First App",
+      summaryLine:
+        "Offline-first periodic table study companion with diagnostic quizzes, mistake-retry loops, and zero tracking.",
       category: "github",
       featured: true,
-      problem: "Lack of offline-first, zero-tracking interactive scientific study tools in RTL",
-      solution: "Element-by-Element (عنصر به عنصر) · Offline-First Study Companion",
+      problem: "Lack of offline-first, zero-tracking interactive scientific study tools",
+      solution: "Element-by-Element · Offline-First Study Companion",
       tagLabel: "GitHub ↗",
       tagType: "github",
       year: "2026",

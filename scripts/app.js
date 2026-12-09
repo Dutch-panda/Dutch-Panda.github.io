@@ -6,6 +6,57 @@
   const currentPage = document.body.getAttribute('data-page') || 'home';
 
   /* --------------------------------------------------------------------------
+   * 0. Site-Wide Theme Controller (Cobalt Navy default + Carbon High-Contrast)
+   * -------------------------------------------------------------------------- */
+  const THEME_STORAGE_KEY = 'site-theme';
+  const themeToggleBtn = document.getElementById('site-theme-toggle');
+  const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+
+  function applySiteTheme(theme) {
+    const resolved = theme === 'default' ? 'default' : 'navy';
+    const root = document.documentElement;
+
+    if (resolved === 'navy') {
+      root.setAttribute('data-article-theme', 'navy');
+      if (themeColorMeta) themeColorMeta.setAttribute('content', '#0b1528');
+    } else {
+      root.removeAttribute('data-article-theme');
+      if (themeColorMeta) themeColorMeta.setAttribute('content', '#0b0b0d');
+    }
+
+    if (themeToggleBtn) {
+      const isNavy = resolved === 'navy';
+      themeToggleBtn.setAttribute('aria-pressed', isNavy ? 'true' : 'false');
+      themeToggleBtn.setAttribute(
+        'title',
+        isNavy ? 'Theme: Cobalt Navy (click for High-Contrast Carbon)' : 'Theme: High-Contrast Carbon (click for Cobalt Navy)'
+      );
+      const labelEl = themeToggleBtn.querySelector('.theme-toggle-text');
+      if (labelEl) labelEl.textContent = isNavy ? 'Cobalt' : 'Carbon';
+    }
+
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, resolved);
+    } catch (_) {}
+  }
+
+  let initialTheme = 'navy';
+  try {
+    const saved = localStorage.getItem(THEME_STORAGE_KEY);
+    if (saved === 'default' || saved === 'navy') {
+      initialTheme = saved;
+    }
+  } catch (_) {}
+  applySiteTheme(initialTheme);
+
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener('click', () => {
+      const isCurrentlyNavy = document.documentElement.getAttribute('data-article-theme') === 'navy';
+      applySiteTheme(isCurrentlyNavy ? 'default' : 'navy');
+    });
+  }
+
+  /* --------------------------------------------------------------------------
    * 1. Toast Notification & Email Copy Helper (All Pages)
    * -------------------------------------------------------------------------- */
   const toastEl = document.getElementById('toast-banner');
@@ -245,6 +296,161 @@
   const archiveList = document.getElementById('archive-list');
   const filterChips = Array.from(document.querySelectorAll('[data-filter]'));
 
+  function renderProjectSystemDiagram(proj) {
+    const id = proj.id;
+    const defs = `
+      <defs>
+        <marker id="arr-${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#ff7b29" />
+        </marker>
+        <marker id="loop-${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#3fb950" />
+        </marker>
+      </defs>`;
+
+    if (id === 'buildrelay') {
+      return `
+        <div class="project-visual-map" aria-label="BuildRelay system architecture diagram">
+          <svg class="project-diagram-svg" viewBox="0 0 860 132" role="img" aria-label="Natural-Language Brief connects to Multi-Agent Routing, Phase Gates, SQLite and Vault Persistence, and Human Review Gate with a feedback loop back to Routing">
+            ${defs}
+            <g font-family="JetBrains Mono, monospace" text-anchor="middle">
+              <rect x="8" y="16" width="142" height="58" rx="6" fill="#0b1528" stroke="rgba(56,189,248,0.45)" />
+              <text x="79" y="40" fill="#ffffff" font-size="11.5" font-weight="600">NL Brief</text>
+              <text x="79" y="58" fill="#93c5fd" font-size="9.5">Request &amp; Scope</text>
+              <line x1="150" y1="45" x2="178" y2="45" stroke="#ff7b29" stroke-width="1.6" marker-end="url(#arr-${id})" />
+
+              <rect x="182" y="16" width="150" height="58" rx="6" fill="#0b1528" stroke="rgba(56,189,248,0.45)" />
+              <text x="257" y="40" fill="#ffffff" font-size="11.5" font-weight="600">Agent Routing</text>
+              <text x="257" y="58" fill="#93c5fd" font-size="9.5">Spec · Plan · Build</text>
+              <line x1="332" y1="45" x2="360" y2="45" stroke="#ff7b29" stroke-width="1.6" marker-end="url(#arr-${id})" />
+
+              <rect x="364" y="16" width="144" height="58" rx="6" fill="#0b1528" stroke="rgba(255,123,41,0.55)" />
+              <text x="436" y="40" fill="#ff7b29" font-size="11.5" font-weight="600">Phase Gates</text>
+              <text x="436" y="58" fill="#cbd5e1" font-size="9.5">Automated Checks</text>
+              <line x1="508" y1="45" x2="536" y2="45" stroke="#ff7b29" stroke-width="1.6" marker-end="url(#arr-${id})" />
+
+              <rect x="540" y="16" width="144" height="58" rx="6" fill="#0b1528" stroke="rgba(56,189,248,0.45)" />
+              <text x="612" y="40" fill="#ffffff" font-size="11.5" font-weight="600">Context Store</text>
+              <text x="612" y="58" fill="#93c5fd" font-size="9.5">SQLite &amp; Vault</text>
+              <line x1="684" y1="45" x2="712" y2="45" stroke="#ff7b29" stroke-width="1.6" marker-end="url(#arr-${id})" />
+
+              <rect x="716" y="16" width="136" height="58" rx="6" fill="#0b1528" stroke="#3fb950" />
+              <text x="784" y="40" fill="#3fb950" font-size="11.5" font-weight="600">Human Gate</text>
+              <text x="784" y="58" fill="#cbd5e1" font-size="9.5">Review &amp; Sign-Off</text>
+
+              <path d="M 784 74 L 784 106 Q 784 114 776 114 L 265 114 Q 257 114 257 106 L 257 78" fill="none" stroke="#3fb950" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#loop-${id})" />
+              <text x="520" y="106" fill="#3fb950" font-size="9.5">Iterative feedback &amp; revision loop</text>
+            </g>
+          </svg>
+        </div>`;
+    }
+
+    if (id === 'trait-atlas') {
+      return `
+        <div class="project-visual-map" aria-label="Trait Atlas system architecture diagram">
+          <svg class="project-diagram-svg" viewBox="0 0 860 138" role="img" aria-label="Big Five IPIP, Archetypes, and O-NET Interests converge into the Local Scoring Engine, outputting Client-Side PDF Reports and an Optional Encrypted Cloudflare D1 Coach Inbox">
+            ${defs}
+            <g font-family="JetBrains Mono, monospace" text-anchor="middle">
+              <rect x="8" y="8" width="176" height="34" rx="5" fill="#0b1528" stroke="rgba(56,189,248,0.45)" />
+              <text x="96" y="29" fill="#ffffff" font-size="10.5" font-weight="600">Big Five (IPIP)</text>
+              <rect x="8" y="52" width="176" height="34" rx="5" fill="#0b1528" stroke="rgba(56,189,248,0.45)" />
+              <text x="96" y="73" fill="#ffffff" font-size="10.5" font-weight="600">Archetype Reflection</text>
+              <rect x="8" y="96" width="176" height="34" rx="5" fill="#0b1528" stroke="rgba(56,189,248,0.45)" />
+              <text x="96" y="117" fill="#ffffff" font-size="10.5" font-weight="600">O*NET Interests</text>
+
+              <path d="M 184 25 L 222 25 L 222 69 L 260 69" fill="none" stroke="#ff7b29" stroke-width="1.5" />
+              <line x1="184" y1="69" x2="260" y2="69" stroke="#ff7b29" stroke-width="1.6" marker-end="url(#arr-${id})" />
+              <path d="M 184 113 L 222 113 L 222 69 L 260 69" fill="none" stroke="#ff7b29" stroke-width="1.5" />
+
+              <rect x="266" y="36" width="196" height="66" rx="6" fill="#0b1528" stroke="rgba(255,123,41,0.55)" />
+              <text x="364" y="63" fill="#ff7b29" font-size="11.5" font-weight="600">Browser Rule Engine</text>
+              <text x="364" y="82" fill="#cbd5e1" font-size="9.5">Account-Free · EN / FA</text>
+
+              <path d="M 462 69 L 516 69 L 516 36 L 568 36" fill="none" stroke="#3fb950" stroke-width="1.6" marker-end="url(#loop-${id})" />
+              <path d="M 462 69 L 516 69 L 516 102 L 568 102" fill="none" stroke="#ff7b29" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-${id})" />
+
+              <rect x="574" y="10" width="276" height="52" rx="6" fill="#0b1528" stroke="#3fb950" />
+              <text x="712" y="33" fill="#3fb950" font-size="11.5" font-weight="600">Client-Side PDF Reports</text>
+              <text x="712" y="50" fill="#cbd5e1" font-size="9.5">Local Device · Zero External APIs</text>
+
+              <rect x="574" y="76" width="276" height="52" rx="6" fill="#0b1528" stroke="rgba(56,189,248,0.45)" />
+              <text x="712" y="99" fill="#ffffff" font-size="11.5" font-weight="600">Optional Coach Inbox</text>
+              <text x="712" y="116" fill="#93c5fd" font-size="9.5">Opt-In Encrypted Cloudflare D1</text>
+            </g>
+          </svg>
+        </div>`;
+    }
+
+    if (id === 'news-update') {
+      return `
+        <div class="project-visual-map" aria-label="Personal News and Trends Digest system architecture diagram">
+          <svg class="project-diagram-svg" viewBox="0 0 860 134" role="img" aria-label="Hacker News, GitHub Trending, and RSS Feeds flow into Rule Classifier and Deduplication, then GitHub Actions and Cloudflare Worker, delivering Telegram Briefs and a GitHub Pages Archive">
+            ${defs}
+            <g font-family="JetBrains Mono, monospace" text-anchor="middle">
+              <rect x="8" y="34" width="160" height="66" rx="6" fill="#0b1528" stroke="rgba(56,189,248,0.45)" />
+              <text x="88" y="61" fill="#ffffff" font-size="11.5" font-weight="600">Multi-Source</text>
+              <text x="88" y="80" fill="#93c5fd" font-size="9.5">HN · GitHub · RSS</text>
+              <line x1="168" y1="67" x2="204" y2="67" stroke="#ff7b29" stroke-width="1.6" marker-end="url(#arr-${id})" />
+
+              <rect x="210" y="34" width="176" height="66" rx="6" fill="#0b1528" stroke="rgba(255,123,41,0.55)" />
+              <text x="298" y="61" fill="#ff7b29" font-size="11.5" font-weight="600">Rank &amp; Dedup</text>
+              <text x="298" y="80" fill="#cbd5e1" font-size="9.5">Zero-LLM Rules (YAML)</text>
+              <line x1="386" y1="67" x2="422" y2="67" stroke="#ff7b29" stroke-width="1.6" marker-end="url(#arr-${id})" />
+
+              <rect x="428" y="34" width="166" height="66" rx="6" fill="#0b1528" stroke="rgba(56,189,248,0.45)" />
+              <text x="511" y="61" fill="#ffffff" font-size="11.5" font-weight="600">Orchestration</text>
+              <text x="511" y="80" fill="#93c5fd" font-size="9.5">Actions &amp; CF Worker</text>
+
+              <path d="M 594 67 L 626 67 L 626 35 L 656 35" fill="none" stroke="#3fb950" stroke-width="1.6" marker-end="url(#loop-${id})" />
+              <path d="M 594 67 L 626 67 L 626 99 L 656 99" fill="none" stroke="#3fb950" stroke-width="1.6" marker-end="url(#loop-${id})" />
+
+              <rect x="662" y="10" width="190" height="50" rx="6" fill="#0b1528" stroke="#3fb950" />
+              <text x="757" y="32" fill="#3fb950" font-size="11" font-weight="600">Telegram Briefs</text>
+              <text x="757" y="48" fill="#cbd5e1" font-size="9">3x Daily &amp; On-Demand</text>
+
+              <rect x="662" y="74" width="190" height="50" rx="6" fill="#0b1528" stroke="#3fb950" />
+              <text x="757" y="96" fill="#3fb950" font-size="11" font-weight="600">Pages Archive</text>
+              <text x="757" y="112" fill="#cbd5e1" font-size="9">Searchable Static Docs</text>
+            </g>
+          </svg>
+        </div>`;
+    }
+
+    if (id === 'periodic-table-practice') {
+      return `
+        <div class="project-visual-map" aria-label="Element-by-Element system architecture diagram">
+          <svg class="project-diagram-svg" viewBox="0 0 860 132" role="img" aria-label="118 Element Dataset flows through Python Build Pipeline into Atomic Offline Service Worker and Interactive Quiz with a Mistake-Retry Loop">
+            ${defs}
+            <g font-family="JetBrains Mono, monospace" text-anchor="middle">
+              <rect x="8" y="16" width="166" height="58" rx="6" fill="#0b1528" stroke="rgba(56,189,248,0.45)" />
+              <text x="91" y="40" fill="#ffffff" font-size="11.5" font-weight="600">118 Elements</text>
+              <text x="91" y="58" fill="#93c5fd" font-size="9.5">Structured Dataset</text>
+              <line x1="174" y1="45" x2="210" y2="45" stroke="#ff7b29" stroke-width="1.6" marker-end="url(#arr-${id})" />
+
+              <rect x="216" y="16" width="176" height="58" rx="6" fill="#0b1528" stroke="rgba(255,123,41,0.55)" />
+              <text x="304" y="40" fill="#ff7b29" font-size="11.5" font-weight="600">Python Build + CI</text>
+              <text x="304" y="58" fill="#cbd5e1" font-size="9.5">Single-File Compile</text>
+              <line x1="392" y1="45" x2="428" y2="45" stroke="#ff7b29" stroke-width="1.6" marker-end="url(#arr-${id})" />
+
+              <rect x="434" y="16" width="184" height="58" rx="6" fill="#0b1528" stroke="rgba(56,189,248,0.45)" />
+              <text x="526" y="40" fill="#ffffff" font-size="11.5" font-weight="600">Offline-First App</text>
+              <text x="526" y="58" fill="#93c5fd" font-size="9.5">Service Worker · Local</text>
+              <line x1="618" y1="45" x2="654" y2="45" stroke="#ff7b29" stroke-width="1.6" marker-end="url(#arr-${id})" />
+
+              <rect x="660" y="16" width="192" height="58" rx="6" fill="#0b1528" stroke="#3fb950" />
+              <text x="756" y="40" fill="#3fb950" font-size="11.5" font-weight="600">Diagnostic Quiz</text>
+              <text x="756" y="58" fill="#cbd5e1" font-size="9.5">Targeted Mastery</text>
+
+              <path d="M 756 74 L 756 106 Q 756 114 748 114 L 534 114 Q 526 114 526 106 L 526 78" fill="none" stroke="#3fb950" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#loop-${id})" />
+              <text x="641" y="106" fill="#3fb950" font-size="9.5">Mistake-retry learning loop</text>
+            </g>
+          </svg>
+        </div>`;
+    }
+
+    return '';
+  }
+
   function renderHomeProjects(filterCategory = 'all') {
     if (!archiveList) return;
     const baseProjects = data.projects.filter((p) => p.featured !== false);
@@ -282,28 +488,13 @@
           </div>
         </div>
 
-        <h3 class="home-project-title">${proj.solution}</h3>
-        <p class="home-project-problem"><span class="badge-problem">Problem</span> ${proj.problem}</p>
-
-        ${
-          proj.pipeline && proj.pipeline.length
-            ? `
-        <div class="project-pipeline-wrap home-pipeline">
-          <div class="project-pipeline-label">PROCESS &amp; WORKFLOW //</div>
-          <div class="project-pipeline-strip">
-            ${proj.pipeline
-              .map(
-                (step, sIdx) => `
-              <span class="pipeline-step"><span class="step-num">0${sIdx + 1}</span> ${step}</span>
-              ${sIdx < proj.pipeline.length - 1 ? '<span class="pipeline-arrow" aria-hidden="true">→</span>' : ''}
-            `
-              )
-              .join('')}
-          </div>
+        <div class="project-title-row">
+          <h3 class="project-card-name">${proj.name || proj.solution}</h3>
+          ${proj.statusBadge ? `<span class="project-status-badge">${proj.statusBadge}</span>` : ''}
         </div>
-        `
-            : ''
-        }
+        <p class="project-what-it-does">${proj.summaryLine || proj.solution}</p>
+
+        ${renderProjectSystemDiagram(proj)}
 
         <div class="home-project-skills-wrap">
           <div class="project-pipeline-label">SKILLS &amp; STACK //</div>
@@ -311,6 +502,14 @@
             ${proj.stack.map((s) => `<span class="stack-pill">${s}</span>`).join('')}
           </div>
         </div>
+
+        <details class="project-deep-dive">
+          <summary class="project-deep-dive-summary">View problem &amp; technical details</summary>
+          <div class="project-deep-dive-body">
+            <p class="home-project-problem"><span class="badge-problem">Problem</span> ${proj.problem}</p>
+            <p class="project-OverviewText">${proj.details}</p>
+          </div>
+        </details>
 
         <div class="home-project-footer">
           <span class="drawer-outcome">✓ ${proj.outcome}</span>
@@ -381,99 +580,50 @@
           </div>
         </div>
 
-        <div class="project-ps-banner">
-          <div class="problem-cell">
-            <span class="badge-problem">Problem</span>
-            <span style="font-size: 1rem; color: var(--text-primary);">${proj.problem}</span>
-          </div>
-          <span class="arrow-divider">──▶</span>
-          <div class="solution-cell">
-            <span class="badge-solution">Solution</span>
-            <strong style="font-size: 1.05rem; color: var(--text-primary);">${proj.solution}</strong>
-          </div>
+        <div class="project-title-row project-case-title-row">
+          <h2 class="project-card-name project-case-name">${proj.name || proj.solution}</h2>
+          ${proj.statusBadge ? `<span class="project-status-badge">${proj.statusBadge}</span>` : ''}
         </div>
+        <p class="project-what-it-does">${proj.summaryLine || proj.solution}</p>
 
-        <div class="project-case-body">
-          <div class="project-case-overview-full">
-            <div class="project-subhead">${proj.scopeHeading || 'Architecture & Scope'}</div>
-            <p class="project-OverviewText">${proj.details}</p>
-          </div>
-          <div class="project-case-methodology-wrap">
-            <div class="project-subhead">${proj.methodologyHeading || 'How It Was Untangled'}</div>
-            <ul class="project-methodology-list">
-              ${(proj.methodology || []).map((m) => `<li>${m}</li>`).join('')}
-            </ul>
-          </div>
-        </div>
+        ${renderProjectSystemDiagram(proj)}
 
-        ${
-          proj.id === 'buildrelay'
-            ? `
-        <div class="project-diagram-wrap" aria-label="BuildRelay workflow architecture diagram">
-          <div class="project-pipeline-label">ARCHITECTURE FLOW //</div>
-          <svg class="project-diagram-svg" viewBox="0 0 860 110" role="img" aria-label="Brief to Multi-Agent Routing to Validation Gates to Context and SQLite to Human Review Checkpoint">
-            <defs>
-              <marker id="br-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#ff7a33" />
-              </marker>
-            </defs>
-            <g font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">
-              <rect x="6" y="24" width="140" height="58" rx="6" fill="#14161d" stroke="#2d3342" />
-              <text x="76" y="49" fill="#f3f4f6" font-weight="600">01. NL Brief</text>
-              <text x="76" y="67" fill="#9ca3af" font-size="9.5">Request &amp; Scope</text>
-              <line x1="146" y1="53" x2="174" y2="53" stroke="#ff7a33" stroke-width="1.5" marker-end="url(#br-arrow)" />
-
-              <rect x="178" y="24" width="144" height="58" rx="6" fill="#14161d" stroke="#2d3342" />
-              <text x="250" y="49" fill="#f3f4f6" font-weight="600">02. Routing</text>
-              <text x="250" y="67" fill="#9ca3af" font-size="9.5">Role Assignment</text>
-              <line x1="322" y1="53" x2="350" y2="53" stroke="#ff7a33" stroke-width="1.5" marker-end="url(#br-arrow)" />
-
-              <rect x="354" y="24" width="144" height="58" rx="6" fill="#14161d" stroke="#2d3342" />
-              <text x="426" y="49" fill="#f3f4f6" font-weight="600">03. Phase Gates</text>
-              <text x="426" y="67" fill="#9ca3af" font-size="9.5">Automated Checks</text>
-              <line x1="498" y1="53" x2="526" y2="53" stroke="#ff7a33" stroke-width="1.5" marker-end="url(#br-arrow)" />
-
-              <rect x="530" y="24" width="144" height="58" rx="6" fill="#14161d" stroke="#2d3342" />
-              <text x="602" y="49" fill="#f3f4f6" font-weight="600">04. Persistence</text>
-              <text x="602" y="67" fill="#9ca3af" font-size="9.5">SQLite &amp; Vault</text>
-              <line x1="674" y1="53" x2="702" y2="53" stroke="#ff7a33" stroke-width="1.5" marker-end="url(#br-arrow)" />
-
-              <rect x="706" y="24" width="148" height="58" rx="6" fill="#14161d" stroke="#34d399" />
-              <text x="780" y="49" fill="#34d399" font-weight="600">05. Human Gate</text>
-              <text x="780" y="67" fill="#9ca3af" font-size="9.5">Review &amp; Sign-Off</text>
-            </g>
-          </svg>
-        </div>
-        `
-            : ''
-        }
-
-        ${
-          proj.pipeline && proj.pipeline.length
-            ? `
-        <div class="project-pipeline-wrap">
-          <div class="project-pipeline-label">WORKFLOW PIPELINE //</div>
-          <div class="project-pipeline-strip">
-            ${proj.pipeline
-              .map(
-                (step, sIdx) => `
-              <span class="pipeline-step"><span class="step-num">0${sIdx + 1}</span> ${step}</span>
-              ${sIdx < proj.pipeline.length - 1 ? '<span class="pipeline-arrow" aria-hidden="true">→</span>' : ''}
-            `
-              )
-              .join('')}
-          </div>
-        </div>
-        `
-            : ''
-        }
-
-        <div class="project-case-footer">
-          <div class="drawer-stack">
+        <div class="project-case-footer" style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-hairline);">
+          <div class="drawer-stack home-project-skills">
             ${proj.stack.map((s) => `<span class="stack-pill">${s}</span>`).join('')}
           </div>
           <span class="drawer-outcome">✓ ${proj.outcome}</span>
         </div>
+
+        <details class="project-deep-dive">
+          <summary class="project-deep-dive-summary">View problem statement, architecture &amp; methodology</summary>
+          <div class="project-deep-dive-body">
+            <div class="project-ps-banner">
+              <div class="problem-cell">
+                <span class="badge-problem">Problem</span>
+                <span style="font-size: 0.96rem; color: var(--text-primary);">${proj.problem}</span>
+              </div>
+              <span class="arrow-divider">──▶</span>
+              <div class="solution-cell">
+                <span class="badge-solution">Solution</span>
+                <strong style="font-size: 1rem; color: var(--text-primary);">${proj.solution}</strong>
+              </div>
+            </div>
+
+            <div class="project-case-body">
+              <div class="project-case-overview-full">
+                <div class="project-subhead">${proj.scopeHeading || 'Architecture & Scope'}</div>
+                <p class="project-OverviewText">${proj.details}</p>
+              </div>
+              <div class="project-case-methodology-wrap">
+                <div class="project-subhead">${proj.methodologyHeading || 'How It Was Untangled'}</div>
+                <ul class="project-methodology-list">
+                  ${(proj.methodology || []).map((m) => `<li>${m}</li>`).join('')}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </details>
       </article>
     `
       )
