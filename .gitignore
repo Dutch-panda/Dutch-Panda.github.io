@@ -22,6 +22,7 @@ yarn-error.log*
 
 # Local scratch / test files
 scratch/
+cover-letter.html
 
 # Audit, Evidence, and Planning Reports
 audit-report.md
