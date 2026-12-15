@@ -3331,6 +3331,13 @@ ol.sources-list li:target {
   color: #ffffff;
 }
 
+.provenance-tag.dev-tag {
+  border-color: var(--accent-orange-border);
+  color: var(--accent-orange);
+  background: var(--accent-orange-soft);
+  cursor: default;
+}
+
 .home-project-index {
   color: var(--accent-orange);
   font-weight: 700;

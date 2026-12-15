@@ -13,7 +13,7 @@ window.PORTFOLIO_DATA = {
     availability: "Available",
     availabilityDetail: "Eligible for NL Orientation Year (zoekjaar)",
     directEmail: "en.mirror@gmail.com",
-    phone: "+968 9932 3153",
+    phone: "+968 9932 3153 (WhatsApp)",
     location: "Eligible for NL Orientation Year (zoekjaar)",
     githubUrl: "https://github.com/Dutch-panda",
     linkedinUrl: "https://www.linkedin.com/in/ehsan-negahdar/",
@@ -60,8 +60,43 @@ window.PORTFOLIO_DATA = {
 
   projects: [
     // =========================================================================
-    // PINNED GITHUB REPOSITORIES (Synced with https://github.com/Dutch-panda)
+    // FEATURED SYSTEMS & GITHUB REPOSITORIES
     // =========================================================================
+    {
+      id: "insight-graph",
+      name: "InsightGraph",
+      statusBadge: "In Development",
+      summaryLine:
+        "LangGraph & Deep Agents simulation of an end-to-end BI team across Problem Definition, ETL, Data Engineering, EDA, Modeling, and Reporting.",
+      category: "in-development",
+      featured: true,
+      problem: "BI work fragments across handoffs between business framing, data pipelines, analysis, and executive reporting",
+      solution: "InsightGraph · Multi-Node LangGraph & Deep Agents BI Value-Chain Simulation",
+      tagLabel: "In Development",
+      tagType: "in-development",
+      year: "2026",
+      role: "System & Harness Designer (In Development)",
+      url: "",
+      scopeHeading: "Per-Node Deep Agent Harness & BI Value Chain",
+      methodologyHeading: "Graph Architecture & Node Capabilities",
+      pipeline: [
+        "Problem Definition",
+        "ETL",
+        "Data Engineering",
+        "EDA",
+        "Modeling",
+        "Reporting",
+      ],
+      details:
+        "An active development project modeling a full Business Intelligence team as a stateful LangGraph workflow powered by Deep Agents. Each stage in the BI value chain runs as an independently configured graph node with its own execution sandbox/code interpreter, specialized sub-agents, scoped filesystem, and persistent memory—making handoffs, assumptions, and analytical artifacts inspectable end to end.",
+      methodology: [
+        "Modeled the BI value chain as six distinct LangGraph stages: Problem Definition, ETL, Data Engineering (pipelines), Exploratory Data Analysis (EDA), Modeling, and Reporting.",
+        "Architected per-node Deep Agent harnesses so each graph node carries isolated sandbox/interpreter execution, sub-agent delegation, dedicated filesystem workspace, and stage-level memory.",
+        "Designed structured inter-node handoffs and review checkpoints to keep business questions tied to pipeline schemas, empirical analysis, and final executive reports.",
+      ],
+      stack: ["LangGraph", "Deep Agents", "LangChain", "Harness Engineering", "Python Sandbox", "BI Value Chain"],
+      outcome: "Active prototype simulating an end-to-end BI team with per-node sandboxes, sub-agents, filesystem, and memory.",
+    },
     {
       id: "buildrelay",
       name: "BuildRelay",
@@ -204,6 +239,11 @@ window.PORTFOLIO_DATA = {
   updates: [
     {
       date: "Dec 2026",
+      title: "Building InsightGraph — LangGraph & Deep Agents simulation of an end-to-end BI team",
+      tag: "In Dev",
+    },
+    {
+      date: "Dec 2026",
       title: "Published book overview: Beyond Dashboard Theater — Designing with Data",
       tag: "Blog",
     },
@@ -239,7 +279,7 @@ window.PORTFOLIO_DATA = {
     title: "AI Solution Designer · Business Analysis, Systems Design & Process Optimization",
     location: "Eligible for Dutch Orientation Year (zoekjaar)",
     email: "en.mirror@gmail.com",
-    phone: "+968 9932 3153",
+    phone: "+968 9932 3153 (WhatsApp)",
     linkedin: "https://www.linkedin.com/in/ehsan-negahdar/",
     github: "https://github.com/Dutch-panda",
     summary:
@@ -328,6 +368,19 @@ window.PORTFOLIO_DATA = {
       { name: "Farsi", level: "Native" },
     ],
     selectedProjects: [
+      {
+        id: "proj-insight-graph",
+        role: "System & Harness Designer",
+        org: "InsightGraph (BI Value-Chain Agent Workflow)",
+        badge: "In Development",
+        current: true,
+        dates: "Dec 2026 – Present",
+        meta: "Independent Project · LangGraph, Deep Agents, LangChain & Harness Engineering",
+        bullets: [
+          "Designing a stateful LangGraph & Deep Agents workflow simulating an end-to-end BI team across Problem Definition, ETL, Data Engineering, EDA, Modeling, and Reporting.",
+          "Architecting per-node agent harnesses with isolated sandbox/code interpreter execution, sub-agent delegation, scoped filesystems, and stage-level persistent memory.",
+        ],
+      },
       {
         id: "proj-buildrelay",
         role: "System & Workflow Designer (agent-assisted implementation)",
