@@ -321,7 +321,7 @@
 
               <rect x="182" y="16" width="150" height="58" rx="6" fill="#0b1528" stroke="rgba(255,123,41,0.55)" />
               <text x="257" y="40" fill="#ff7b29" font-size="11" font-weight="600">02. Data Eng</text>
-              <text x="257" y="57" fill="#cbd5e1" font-size="9.5">ETL &amp; Pipelines</text>
+              <text x="257" y="57" fill="#cbd5e1" font-size="9.5">ETL Pipeline</text>
               <line x1="332" y1="45" x2="356" y2="45" stroke="#ff7b29" stroke-width="1.6" marker-end="url(#arr-${id})" />
 
               <rect x="360" y="16" width="140" height="58" rx="6" fill="#0b1528" stroke="rgba(56,189,248,0.5)" />
