@@ -311,7 +311,7 @@
     if (id === 'insight-graph') {
       return `
         <div class="project-visual-map" aria-label="InsightGraph LangGraph BI value-chain architecture diagram">
-          <svg class="project-diagram-svg" viewBox="0 0 860 154" role="img" aria-label="Five connected LangGraph BI stages: Problem Definition, Data Engineering (ETL and Pipelines), EDA, Modeling, and Reporting, each configured with its own sandbox interpreter, sub-agents, filesystem, and memory">
+          <svg class="project-diagram-svg" viewBox="0 0 860 154" role="img" aria-label="Five connected LangGraph BI stages: Problem Definition, Data Engineering (ETL Pipeline), EDA, Modeling, and Reporting, each configured with its own sandbox interpreter, sub-agents, filesystem, and memory">
             ${defs}
             <g font-family="JetBrains Mono, monospace" text-anchor="middle">
               <rect x="8" y="16" width="146" height="58" rx="6" fill="#0b1528" stroke="rgba(56,189,248,0.5)" />
