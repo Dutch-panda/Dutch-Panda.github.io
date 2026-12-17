@@ -67,7 +67,7 @@ window.PORTFOLIO_DATA = {
       name: "InsightGraph",
       statusBadge: "In Development",
       summaryLine:
-        "LangGraph & Deep Agents simulation of an end-to-end BI team across Problem Definition, ETL, Data Engineering, EDA, Modeling, and Reporting.",
+        "LangGraph & Deep Agents simulation of an end-to-end BI team across Problem Definition, Data Engineering (ETL & pipelines), EDA, Modeling, and Reporting.",
       category: "in-development",
       featured: true,
       problem: "BI work fragments across handoffs between business framing, data pipelines, analysis, and executive reporting",
@@ -81,8 +81,7 @@ window.PORTFOLIO_DATA = {
       methodologyHeading: "Graph Architecture & Node Capabilities",
       pipeline: [
         "Problem Definition",
-        "ETL",
-        "Data Engineering",
+        "Data Engineering (ETL & Pipelines)",
         "EDA",
         "Modeling",
         "Reporting",
@@ -90,7 +89,7 @@ window.PORTFOLIO_DATA = {
       details:
         "An active development project modeling a full Business Intelligence team as a stateful LangGraph workflow powered by Deep Agents. Each stage in the BI value chain runs as an independently configured graph node with its own execution sandbox/code interpreter, specialized sub-agents, scoped filesystem, and persistent memory—making handoffs, assumptions, and analytical artifacts inspectable end to end.",
       methodology: [
-        "Modeled the BI value chain as six distinct LangGraph stages: Problem Definition, ETL, Data Engineering (pipelines), Exploratory Data Analysis (EDA), Modeling, and Reporting.",
+        "Modeled the BI value chain as five distinct LangGraph stages: Problem Definition, Data Engineering (ETL & pipelines), Exploratory Data Analysis (EDA), Modeling, and Reporting.",
         "Architected per-node Deep Agent harnesses so each graph node carries isolated sandbox/interpreter execution, sub-agent delegation, dedicated filesystem workspace, and stage-level memory.",
         "Designed structured inter-node handoffs and review checkpoints to keep business questions tied to pipeline schemas, empirical analysis, and final executive reports.",
       ],
@@ -377,7 +376,7 @@ window.PORTFOLIO_DATA = {
         dates: "Dec 2026 – Present",
         meta: "Independent Project · LangGraph, Deep Agents, LangChain & Harness Engineering",
         bullets: [
-          "Designing a stateful LangGraph & Deep Agents workflow simulating an end-to-end BI team across Problem Definition, ETL, Data Engineering, EDA, Modeling, and Reporting.",
+          "Designing a stateful LangGraph & Deep Agents workflow simulating an end-to-end BI team across Problem Definition, Data Engineering (ETL & pipelines), EDA, Modeling, and Reporting.",
           "Architecting per-node agent harnesses with isolated sandbox/code interpreter execution, sub-agent delegation, scoped filesystems, and stage-level persistent memory.",
         ],
       },

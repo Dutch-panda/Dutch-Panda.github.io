@@ -311,45 +311,39 @@
     if (id === 'insight-graph') {
       return `
         <div class="project-visual-map" aria-label="InsightGraph LangGraph BI value-chain architecture diagram">
-          <svg class="project-diagram-svg" viewBox="0 0 860 154" role="img" aria-label="Six connected LangGraph BI stages: Problem Definition, ETL, Data Engineering, EDA, Modeling, and Reporting, each configured with its own sandbox interpreter, sub-agents, filesystem, and memory">
+          <svg class="project-diagram-svg" viewBox="0 0 860 154" role="img" aria-label="Five connected LangGraph BI stages: Problem Definition, Data Engineering (ETL and Pipelines), EDA, Modeling, and Reporting, each configured with its own sandbox interpreter, sub-agents, filesystem, and memory">
             ${defs}
             <g font-family="JetBrains Mono, monospace" text-anchor="middle">
-              <rect x="8" y="16" width="122" height="58" rx="6" fill="#0b1528" stroke="rgba(56,189,248,0.5)" />
-              <text x="69" y="40" fill="#ffffff" font-size="10.5" font-weight="600">01. Problem</text>
-              <text x="69" y="57" fill="#93c5fd" font-size="9">KPIs &amp; Scope</text>
-              <line x1="130" y1="45" x2="148" y2="45" stroke="#ff7b29" stroke-width="1.6" marker-end="url(#arr-${id})" />
+              <rect x="8" y="16" width="146" height="58" rx="6" fill="#0b1528" stroke="rgba(56,189,248,0.5)" />
+              <text x="81" y="40" fill="#ffffff" font-size="11" font-weight="600">01. Problem</text>
+              <text x="81" y="57" fill="#93c5fd" font-size="9.5">KPIs &amp; Scope</text>
+              <line x1="154" y1="45" x2="178" y2="45" stroke="#ff7b29" stroke-width="1.6" marker-end="url(#arr-${id})" />
 
-              <rect x="152" y="16" width="122" height="58" rx="6" fill="#0b1528" stroke="rgba(56,189,248,0.5)" />
-              <text x="213" y="40" fill="#ffffff" font-size="10.5" font-weight="600">02. ETL</text>
-              <text x="213" y="57" fill="#93c5fd" font-size="9">Extract &amp; Clean</text>
-              <line x1="274" y1="45" x2="292" y2="45" stroke="#ff7b29" stroke-width="1.6" marker-end="url(#arr-${id})" />
+              <rect x="182" y="16" width="150" height="58" rx="6" fill="#0b1528" stroke="rgba(255,123,41,0.55)" />
+              <text x="257" y="40" fill="#ff7b29" font-size="11" font-weight="600">02. Data Eng</text>
+              <text x="257" y="57" fill="#cbd5e1" font-size="9.5">ETL &amp; Pipelines</text>
+              <line x1="332" y1="45" x2="356" y2="45" stroke="#ff7b29" stroke-width="1.6" marker-end="url(#arr-${id})" />
 
-              <rect x="296" y="16" width="124" height="58" rx="6" fill="#0b1528" stroke="rgba(255,123,41,0.55)" />
-              <text x="358" y="40" fill="#ff7b29" font-size="10.5" font-weight="600">03. Data Eng</text>
-              <text x="358" y="57" fill="#cbd5e1" font-size="9">Pipelines</text>
-              <line x1="420" y1="45" x2="438" y2="45" stroke="#ff7b29" stroke-width="1.6" marker-end="url(#arr-${id})" />
+              <rect x="360" y="16" width="140" height="58" rx="6" fill="#0b1528" stroke="rgba(56,189,248,0.5)" />
+              <text x="430" y="40" fill="#ffffff" font-size="11" font-weight="600">03. EDA</text>
+              <text x="430" y="57" fill="#93c5fd" font-size="9.5">Diagnostics</text>
+              <line x1="500" y1="45" x2="524" y2="45" stroke="#ff7b29" stroke-width="1.6" marker-end="url(#arr-${id})" />
 
-              <rect x="442" y="16" width="122" height="58" rx="6" fill="#0b1528" stroke="rgba(56,189,248,0.5)" />
-              <text x="503" y="40" fill="#ffffff" font-size="10.5" font-weight="600">04. EDA</text>
-              <text x="503" y="57" fill="#93c5fd" font-size="9">Diagnostics</text>
-              <line x1="564" y1="45" x2="582" y2="45" stroke="#ff7b29" stroke-width="1.6" marker-end="url(#arr-${id})" />
+              <rect x="528" y="16" width="146" height="58" rx="6" fill="#0b1528" stroke="rgba(255,123,41,0.55)" />
+              <text x="601" y="40" fill="#ff7b29" font-size="11" font-weight="600">04. Modeling</text>
+              <text x="601" y="57" fill="#cbd5e1" font-size="9.5">Forecast &amp; Test</text>
+              <line x1="674" y1="45" x2="698" y2="45" stroke="#ff7b29" stroke-width="1.6" marker-end="url(#arr-${id})" />
 
-              <rect x="586" y="16" width="122" height="58" rx="6" fill="#0b1528" stroke="rgba(255,123,41,0.55)" />
-              <text x="647" y="40" fill="#ff7b29" font-size="10.5" font-weight="600">05. Modeling</text>
-              <text x="647" y="57" fill="#cbd5e1" font-size="9">Forecast &amp; Test</text>
-              <line x1="708" y1="45" x2="726" y2="45" stroke="#ff7b29" stroke-width="1.6" marker-end="url(#arr-${id})" />
-
-              <rect x="730" y="16" width="122" height="58" rx="6" fill="#0b1528" stroke="#3fb950" />
-              <text x="791" y="40" fill="#3fb950" font-size="10.5" font-weight="600">06. Reporting</text>
-              <text x="791" y="57" fill="#cbd5e1" font-size="9">Decision Briefs</text>
+              <rect x="702" y="16" width="150" height="58" rx="6" fill="#0b1528" stroke="#3fb950" />
+              <text x="777" y="40" fill="#3fb950" font-size="11" font-weight="600">05. Reporting</text>
+              <text x="777" y="57" fill="#cbd5e1" font-size="9.5">Decision Briefs</text>
 
               <!-- Per-node harness foundation bar -->
-              <line x1="69" y1="74" x2="69" y2="96" stroke="rgba(56,189,248,0.4)" stroke-width="1.2" stroke-dasharray="3 3" />
-              <line x1="213" y1="74" x2="213" y2="96" stroke="rgba(56,189,248,0.4)" stroke-width="1.2" stroke-dasharray="3 3" />
-              <line x1="358" y1="74" x2="358" y2="96" stroke="rgba(56,189,248,0.4)" stroke-width="1.2" stroke-dasharray="3 3" />
-              <line x1="503" y1="74" x2="503" y2="96" stroke="rgba(56,189,248,0.4)" stroke-width="1.2" stroke-dasharray="3 3" />
-              <line x1="647" y1="74" x2="647" y2="96" stroke="rgba(56,189,248,0.4)" stroke-width="1.2" stroke-dasharray="3 3" />
-              <line x1="791" y1="74" x2="791" y2="96" stroke="rgba(56,189,248,0.4)" stroke-width="1.2" stroke-dasharray="3 3" />
+              <line x1="81" y1="74" x2="81" y2="96" stroke="rgba(56,189,248,0.4)" stroke-width="1.2" stroke-dasharray="3 3" />
+              <line x1="257" y1="74" x2="257" y2="96" stroke="rgba(56,189,248,0.4)" stroke-width="1.2" stroke-dasharray="3 3" />
+              <line x1="430" y1="74" x2="430" y2="96" stroke="rgba(56,189,248,0.4)" stroke-width="1.2" stroke-dasharray="3 3" />
+              <line x1="601" y1="74" x2="601" y2="96" stroke="rgba(56,189,248,0.4)" stroke-width="1.2" stroke-dasharray="3 3" />
+              <line x1="777" y1="74" x2="777" y2="96" stroke="rgba(56,189,248,0.4)" stroke-width="1.2" stroke-dasharray="3 3" />
 
               <rect x="8" y="98" width="844" height="42" rx="6" fill="rgba(56,189,248,0.08)" stroke="rgba(56,189,248,0.35)" stroke-dasharray="5 4" />
               <text x="430" y="116" fill="#38bdf8" font-size="10" font-weight="600">PER-NODE DEEP AGENT HARNESS CONFIGURATION</text>
