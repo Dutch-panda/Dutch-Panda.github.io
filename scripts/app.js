@@ -311,43 +311,72 @@
     if (id === 'insight-graph') {
       return `
         <div class="project-visual-map" aria-label="InsightGraph LangGraph BI value-chain architecture diagram">
-          <svg class="project-diagram-svg" viewBox="0 0 860 154" role="img" aria-label="Five connected LangGraph BI stages: Problem Definition, Data Engineering (ETL Pipeline), EDA, Modeling, and Reporting, each configured with its own sandbox interpreter, sub-agents, filesystem, and memory">
+          <svg class="project-diagram-svg" viewBox="0 0 920 266" role="img" aria-label="LangGraph BI workflow: Problem Definition, Data Engineering (ETL Pipeline), and EDA branch into two dotted paths: Dashboarding and BI Analysis (KPI Definition to Dashboard Coding and Deployment) and Data Science and ML (DS Problem Definition, iterative Model Selection and ML Analysis loop, and Deployment), all running on per-node Deep Agent harnesses">
             ${defs}
             <g font-family="JetBrains Mono, monospace" text-anchor="middle">
-              <rect x="8" y="16" width="146" height="58" rx="6" fill="#0b1528" stroke="rgba(56,189,248,0.5)" />
-              <text x="81" y="40" fill="#ffffff" font-size="11" font-weight="600">01. Problem</text>
-              <text x="81" y="57" fill="#93c5fd" font-size="9.5">KPIs &amp; Scope</text>
-              <line x1="154" y1="45" x2="178" y2="45" stroke="#ff7b29" stroke-width="1.6" marker-end="url(#arr-${id})" />
+              <!-- Shared Spine: Problem -> Data Eng -> EDA -->
+              <rect x="8" y="64" width="114" height="56" rx="6" fill="#0b1528" stroke="rgba(56,189,248,0.5)" />
+              <text x="65" y="88" fill="#ffffff" font-size="10.5" font-weight="600">01. Problem</text>
+              <text x="65" y="105" fill="#93c5fd" font-size="8.8">Scope &amp; Goals</text>
+              <line x1="122" y1="92" x2="140" y2="92" stroke="#ff7b29" stroke-width="1.6" marker-end="url(#arr-${id})" />
 
-              <rect x="182" y="16" width="150" height="58" rx="6" fill="#0b1528" stroke="rgba(255,123,41,0.55)" />
-              <text x="257" y="40" fill="#ff7b29" font-size="11" font-weight="600">02. Data Eng</text>
-              <text x="257" y="57" fill="#cbd5e1" font-size="9.5">ETL Pipeline</text>
-              <line x1="332" y1="45" x2="356" y2="45" stroke="#ff7b29" stroke-width="1.6" marker-end="url(#arr-${id})" />
+              <rect x="144" y="64" width="116" height="56" rx="6" fill="#0b1528" stroke="rgba(255,123,41,0.55)" />
+              <text x="202" y="88" fill="#ff7b29" font-size="10.5" font-weight="600">02. Data Eng</text>
+              <text x="202" y="105" fill="#cbd5e1" font-size="8.8">ETL Pipeline</text>
+              <line x1="260" y1="92" x2="278" y2="92" stroke="#ff7b29" stroke-width="1.6" marker-end="url(#arr-${id})" />
 
-              <rect x="360" y="16" width="140" height="58" rx="6" fill="#0b1528" stroke="rgba(56,189,248,0.5)" />
-              <text x="430" y="40" fill="#ffffff" font-size="11" font-weight="600">03. EDA</text>
-              <text x="430" y="57" fill="#93c5fd" font-size="9.5">Diagnostics</text>
-              <line x1="500" y1="45" x2="524" y2="45" stroke="#ff7b29" stroke-width="1.6" marker-end="url(#arr-${id})" />
+              <rect x="282" y="64" width="104" height="56" rx="6" fill="#0b1528" stroke="rgba(56,189,248,0.5)" />
+              <text x="334" y="88" fill="#ffffff" font-size="10.5" font-weight="600">03. EDA</text>
+              <text x="334" y="105" fill="#93c5fd" font-size="8.8">Diagnostics</text>
 
-              <rect x="528" y="16" width="146" height="58" rx="6" fill="#0b1528" stroke="rgba(255,123,41,0.55)" />
-              <text x="601" y="40" fill="#ff7b29" font-size="11" font-weight="600">04. Modeling</text>
-              <text x="601" y="57" fill="#cbd5e1" font-size="9.5">Forecast &amp; Test</text>
-              <line x1="674" y1="45" x2="698" y2="45" stroke="#ff7b29" stroke-width="1.6" marker-end="url(#arr-${id})" />
+              <!-- Dotted Branch Connectors from EDA -->
+              <path d="M 386 92 L 412 92 L 412 48 L 434 48" fill="none" stroke="#ff7b29" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-${id})" />
+              <path d="M 386 92 L 412 92 L 412 148 L 434 148" fill="none" stroke="#3fb950" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#loop-${id})" />
 
-              <rect x="702" y="16" width="150" height="58" rx="6" fill="#0b1528" stroke="#3fb950" />
-              <text x="777" y="40" fill="#3fb950" font-size="11" font-weight="600">05. Reporting</text>
-              <text x="777" y="57" fill="#cbd5e1" font-size="9.5">Decision Briefs</text>
+              <!-- Branch A: Dashboarding & BI Analysis (Dotted Box) -->
+              <rect x="440" y="10" width="472" height="76" rx="7" fill="rgba(56,189,248,0.05)" stroke="rgba(56,189,248,0.45)" stroke-dasharray="5 4" />
+              <text x="454" y="24" text-anchor="start" fill="#38bdf8" font-size="8.5" font-weight="600">BRANCH A // DASHBOARDING &amp; ANALYSIS</text>
 
-              <!-- Per-node harness foundation bar -->
-              <line x1="81" y1="74" x2="81" y2="96" stroke="rgba(56,189,248,0.4)" stroke-width="1.2" stroke-dasharray="3 3" />
-              <line x1="257" y1="74" x2="257" y2="96" stroke="rgba(56,189,248,0.4)" stroke-width="1.2" stroke-dasharray="3 3" />
-              <line x1="430" y1="74" x2="430" y2="96" stroke="rgba(56,189,248,0.4)" stroke-width="1.2" stroke-dasharray="3 3" />
-              <line x1="601" y1="74" x2="601" y2="96" stroke="rgba(56,189,248,0.4)" stroke-width="1.2" stroke-dasharray="3 3" />
-              <line x1="777" y1="74" x2="777" y2="96" stroke="rgba(56,189,248,0.4)" stroke-width="1.2" stroke-dasharray="3 3" />
+              <rect x="454" y="33" width="192" height="43" rx="5" fill="#0b1528" stroke="rgba(56,189,248,0.45)" />
+              <text x="550" y="51" fill="#ffffff" font-size="10" font-weight="600">KPI Definition</text>
+              <text x="550" y="66" fill="#93c5fd" font-size="8.5">Metrics &amp; Guardrails</text>
+              <line x1="646" y1="54" x2="674" y2="54" stroke="#ff7b29" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-${id})" />
 
-              <rect x="8" y="98" width="844" height="42" rx="6" fill="rgba(56,189,248,0.08)" stroke="rgba(56,189,248,0.35)" stroke-dasharray="5 4" />
-              <text x="430" y="116" fill="#38bdf8" font-size="10" font-weight="600">PER-NODE DEEP AGENT HARNESS CONFIGURATION</text>
-              <text x="430" y="132" fill="#cbd5e1" font-size="9.5">Isolated Sandbox / Interpreter  ·  Sub-Agents  ·  Scoped Filesystem  ·  Persistent Memory</text>
+              <rect x="680" y="33" width="218" height="43" rx="5" fill="#0b1528" stroke="#3fb950" />
+              <text x="789" y="51" fill="#3fb950" font-size="10" font-weight="600">Dashboard Coding &amp; Deploy</text>
+              <text x="789" y="66" fill="#cbd5e1" font-size="8.5">Interactive BI Delivery</text>
+
+              <!-- Branch B: Data Science & ML Loop (Dotted Box) -->
+              <rect x="440" y="98" width="472" height="106" rx="7" fill="rgba(63,185,80,0.05)" stroke="rgba(63,185,80,0.45)" stroke-dasharray="5 4" />
+              <text x="454" y="112" text-anchor="start" fill="#3fb950" font-size="8.5" font-weight="600">BRANCH B // DATA SCIENCE &amp; ML</text>
+
+              <rect x="454" y="121" width="134" height="43" rx="5" fill="#0b1528" stroke="rgba(56,189,248,0.45)" />
+              <text x="521" y="139" fill="#ffffff" font-size="9.8" font-weight="600">DS Problem Def</text>
+              <text x="521" y="154" fill="#93c5fd" font-size="8.3">Frame Hypothesis</text>
+              <line x1="588" y1="142" x2="606" y2="142" stroke="#ff7b29" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-${id})" />
+
+              <rect x="612" y="121" width="146" height="43" rx="5" fill="#0b1528" stroke="rgba(255,123,41,0.55)" />
+              <text x="685" y="139" fill="#ff7b29" font-size="9.8" font-weight="600">ML &amp; DS Analysis</text>
+              <text x="685" y="154" fill="#cbd5e1" font-size="8.3">Model Choice &amp; Eval</text>
+              <line x1="758" y1="142" x2="776" y2="142" stroke="#3fb950" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#loop-${id})" />
+
+              <rect x="782" y="121" width="116" height="43" rx="5" fill="#0b1528" stroke="#3fb950" />
+              <text x="840" y="139" fill="#3fb950" font-size="9.8" font-weight="600">Deployment</text>
+              <text x="840" y="154" fill="#cbd5e1" font-size="8.3">Serve &amp; Monitor</text>
+
+              <!-- Iterative Loop: ML Analysis back to DS Problem Def -->
+              <path d="M 685 164 L 685 182 Q 685 188 679 188 L 527 188 Q 521 188 521 182 L 521 168" fill="none" stroke="#3fb950" stroke-width="1.35" stroke-dasharray="4 3" marker-end="url(#loop-${id})" />
+              <text x="603" y="199" fill="#3fb950" font-size="8.3">Loop to answer problem definition</text>
+
+              <!-- Per-Node Deep Agent Harness Foundation Bar -->
+              <line x1="65" y1="120" x2="65" y2="216" stroke="rgba(56,189,248,0.35)" stroke-width="1.2" stroke-dasharray="3 3" />
+              <line x1="202" y1="120" x2="202" y2="216" stroke="rgba(56,189,248,0.35)" stroke-width="1.2" stroke-dasharray="3 3" />
+              <line x1="334" y1="120" x2="334" y2="216" stroke="rgba(56,189,248,0.35)" stroke-width="1.2" stroke-dasharray="3 3" />
+              <line x1="676" y1="204" x2="676" y2="216" stroke="rgba(56,189,248,0.35)" stroke-width="1.2" stroke-dasharray="3 3" />
+
+              <rect x="8" y="218" width="904" height="40" rx="6" fill="rgba(56,189,248,0.08)" stroke="rgba(56,189,248,0.35)" stroke-dasharray="5 4" />
+              <text x="460" y="235" fill="#38bdf8" font-size="10" font-weight="600">PER-NODE DEEP AGENT HARNESS CONFIGURATION</text>
+              <text x="460" y="250" fill="#cbd5e1" font-size="9.2">Isolated Sandbox / Interpreter  ·  Sub-Agents  ·  Scoped Filesystem  ·  Persistent Memory</text>
             </g>
           </svg>
         </div>`;
